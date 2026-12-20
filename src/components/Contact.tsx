@@ -101,12 +101,12 @@ export function Contact() {
         )}
         <label className="ct__field">
           <span className="ct__label">Ime i prezime *</span>
-          <input name="name" required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-err' : undefined} />
+          <input name="name" required autoComplete="name" placeholder="Npr. Amra Hodžić" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-err' : undefined} />
           {err('name')}
         </label>
         <label className="ct__field">
           <span className="ct__label">Email *</span>
-          <input name="email" type="email" required autoComplete="email" inputMode="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-err' : undefined} />
+          <input name="email" type="email" required autoComplete="email" placeholder="vas@email.com" inputMode="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-err' : undefined} />
           {err('email')}
         </label>
         <label className="ct__field">
@@ -128,7 +128,7 @@ export function Contact() {
         </label>
         <label className="ct__field">
           <span className="ct__label">Telefon</span>
-          <input name="phone" type="tel" autoComplete="tel" inputMode="tel" />
+          <input name="phone" type="tel" autoComplete="tel" placeholder="+387 6x xxx xxx" inputMode="tel" />
         </label>
         <label className="ct__field ct__field--wide">
           <span className="ct__label">Poruka</span>
