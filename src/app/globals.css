@@ -471,9 +471,17 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
   font-size: var(--t-label); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
 }
 .lb__close:focus-visible { background: var(--c-ink); color: var(--c-bg); }
+/* Hover samo na računaru s mišem: crna boja se podigne odozdo, kao kod ostalih dugmadi. */
 @media (hover: hover) and (min-width: 1100px) {
-.lb__close:hover { background: var(--c-ink); color: var(--c-bg); }
+  .lb__close { overflow: hidden; isolation: isolate; transition: color 0.45s var(--ease); }
+  .lb__close::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--c-ink);
+    translate: 0 105%; transition: translate 0.45s var(--ease);
+  }
+  .lb__close:hover { color: var(--c-bg); }
+  .lb__close:hover::before { translate: 0 0; }
 }
+@media (prefers-reduced-motion: reduce) { .lb__close, .lb__close::before { transition: none; } }
 
 @media (max-width: 1099px) {
   .works { --colw: calc((100vw - 2 * var(--margin) - 2 * 12px) / 3); }
