@@ -827,16 +827,14 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
 .faq__icon::before { left: 0; right: 0; top: 50%; height: 1px; translate: 0 -50%; }
 .faq__icon::after { top: 0; bottom: 0; left: 50%; width: 1px; translate: -50% 0; transition: scale 0.3s ease-in-out; }
 .faq__item[open] .faq__icon::after { scale: 1 0; }
-.faq { interpolate-size: allow-keywords; }
-.faq__item::details-content {
-  height: 0; overflow: clip;
-  transition: height 0.3s ease-in-out, content-visibility 0.3s ease-in-out allow-discrete;
-}
-.faq__item[open]::details-content { height: auto; }
+/* Otvaranje i zatvaranje (visina, 0.3 s ease-in-out) radi Faq.tsx, isto u Safariju, Chromeu i na telefonu. */
+.faq__item { overflow: hidden; }
 .faq__a { max-width: 40rem; padding: 0 40px var(--sp-5) 0; font-size: var(--t-body); line-height: 1.65; color: var(--c-text); opacity: 0; transition: opacity 0.3s ease-in-out; }
 .faq__item[open] .faq__a { opacity: 1; }
+.faq__item.is-closing .faq__a { opacity: 0; }
+.faq__item.is-closing .faq__icon::after { scale: 1 1; }
 @media (prefers-reduced-motion: reduce) {
-  .faq__item::details-content, .faq__a, .faq__icon::after { transition: none; }
+  .faq__a, .faq__icon::after { transition: none; }
 }
 @media (max-width: 899px) {
   .faq { grid-template-columns: 1fr; grid-template-rows: none; row-gap: var(--s-head); }
