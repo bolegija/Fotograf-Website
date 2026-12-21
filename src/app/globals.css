@@ -333,10 +333,11 @@ html.motion .welcome, html.motion .hero__title { animation: nudge 0.9s var(--eas
 /* Hero na tabletu: sve u jednoj koloni, ime preko cijele širine, tekst i dugme u redu ispod. */
 @media (max-width: 1099px) and (min-width: 700px) {
   .hero { min-height: 0; grid-template-rows: auto 56px auto auto auto auto; padding-top: 104px; }
-  .cats { grid-column: 1 / -1; max-width: 40rem; font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
+  .cats { grid-column: 1 / -1; max-width: 40rem; font-size: clamp(1.6rem, 3.4vw, 2.25rem); line-height: 1.05; }
+  .cats a { min-height: 0; } /* manji razmak između dva reda kategorija */
   .strip { gap: var(--sp-3); }
   .strip li { flex: 1; }
-  .strip li:first-child { margin-right: 0; flex: 1.7; }
+  .strip li:first-child { margin-right: 0; flex: 1; } /* sve četiri iste veličine */
   .strip { align-items: stretch; }
   .strip .frame, .strip li:first-child .frame { width: 100%; height: 100%; aspect-ratio: auto; min-height: calc((100vw - 2 * var(--margin)) / 2.6); }
   .hero__title { grid-column: 1 / -1; grid-row: 4; font-size: clamp(3.4rem, 9vw, 6rem); margin-top: var(--sp-6); }
@@ -700,8 +701,15 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
   .how__shot, .how__title, .how__n, .how__when, .how__text { transition: none; translate: none; }
 }
 
-/* Tablet i telefon: koraci u jednoj koloni, svi čitljivi, bez fiksne fotografije. */
-@media (max-width: 899px) {
+/* Tablet zadržava raspored i animaciju s računara. Telefon: koraci u jednoj koloni, bez fiksne fotografije. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .how__aside { grid-column: 1 / span 5; }
+  .how__steps { grid-column: 7 / -1; }
+  .how__frame { width: 100%; max-width: 280px; }
+  .how__stage { grid-template-columns: 1fr; row-gap: 12px; }
+  .how__frame { grid-row: auto; }
+}
+@media (max-width: 699px) {
   .how { grid-template-columns: 1fr; }
   .how__aside, .how__steps { grid-column: 1; }
   .how__sticky { position: static; }
@@ -713,12 +721,6 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
   .how__step .how__n, .how__step .how__title { translate: none; }
   .how__n { font-size: 2.25rem; }
   .how__title { font-size: 2.25rem; margin-top: 4px; }
-}
-@media (max-width: 899px) and (min-width: 700px) {
-  .how__aside { max-width: 34rem; }
-  .how__steps { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--sp-7); padding-left: 0; }
-  .how__track, .how__dot { display: none; }
-  .how__step { padding: var(--sp-5) 0 var(--sp-7); border-top: 1px solid var(--c-line); }
 }
 
 /* ---------- O meni: portret u sredini, tekst ispod, veliko ime (GSAP na skrol) ---------- */
@@ -959,6 +961,7 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
 .ft__up svg { width: 10px; height: 10px; }
 @media (prefers-reduced-motion: reduce) { .ft__box, .ft__box i, .ft__mail { transition: none; } }
 @media (max-width: 1099px) {
+  .ft__top { justify-content: flex-start; }
   .ft__bottom { grid-template-columns: 1fr; row-gap: var(--sp-6); margin-top: 96px; }
   .ft__name { grid-column: 1; font-size: calc((100vw - 2 * var(--margin)) * 0.19); order: 2; }
   .ft__legal { grid-column: 1; justify-self: start; justify-content: flex-start; }
