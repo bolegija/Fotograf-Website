@@ -6,7 +6,6 @@ import { CONTACT, TYPE, workId } from '@/lib/prefill';
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <h1 id="hero-title" className="sr-only">{site.name}, {site.role.toLowerCase()}</h1>
 
       <ul className="cats" aria-label="Šta snimam: radovi po vrsti proslave">
         {hero.categories.map((c, i) => (
@@ -25,6 +24,8 @@ export function Hero() {
           </li>
         ))}
       </ul>
+
+      <h1 id="hero-title" className="hero__title">{hero.title}</h1>
 
       <div className="welcome">
         <p><strong>{hero.lead}</strong> {hero.body}</p>
