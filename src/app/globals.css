@@ -243,7 +243,7 @@ p { text-wrap: pretty; }
   }
   /* Meni se spušta ispod trake (ne preko cijelog ekrana); ispod njega je zatamnjena stranica. */
   .menu {
-    position: absolute; top: 100%; left: 0; right: 0; z-index: 1; display: grid; gap: var(--sp-6);
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 1; display: grid; gap: var(--sp-5);
     padding: var(--sp-3) var(--margin) var(--sp-6); background: var(--c-bg); border-bottom: 1px solid var(--c-line);
     text-transform: none; letter-spacing: 0; max-height: calc(100svh - 72px); overflow-y: auto;
   }
@@ -344,7 +344,7 @@ html.motion .welcome, html.motion .hero__title { animation: nudge 0.9s var(--eas
 /* Hero na tabletu: sve u jednoj koloni, ime preko cijele širine, tekst i dugme u redu ispod. */
 @media (max-width: 1099px) and (min-width: 700px) {
   .hero { min-height: 0; grid-template-rows: auto 56px auto auto auto auto; padding-top: 104px; }
-  .cats { grid-column: 1 / -1; max-width: 40rem; font-size: clamp(1.6rem, 3.4vw, 2.25rem); line-height: 1.05; }
+  .cats { grid-column: 1 / -1; max-width: 40rem; font-size: clamp(1.6rem, 3.4vw, 2.25rem); line-height: 1.05; row-gap: var(--sp-1); }
   .cats a { min-height: 0; } /* manji razmak između dva reda kategorija */
   .strip { gap: var(--sp-3); }
   .strip li { flex: 1; }
@@ -365,7 +365,7 @@ html.motion .welcome, html.motion .hero__title { animation: nudge 0.9s var(--eas
     grid-template-columns: 1fr; grid-template-rows: auto minmax(16px, 1fr) auto auto auto auto auto;
     padding-top: 96px; padding-bottom: 16px; min-height: 100svh;
   }
-  .cats { grid-column: 1; justify-self: center; font-size: clamp(1.35rem, 6vw, 1.7rem); column-gap: 0.5em; line-height: 1.1; }
+  .cats { grid-column: 1; justify-self: center; font-size: clamp(1.35rem, 6vw, 1.7rem); column-gap: 0.5em; line-height: 1.1; row-gap: var(--sp-1); }
   .cats a { min-height: 0; } /* manji razmak između dva reda kategorija */
   /* Telefon: jedna fotografija preko cijele širine, ostale tri se ne prikazuju. */
   .strip { grid-column: 1; }
@@ -653,7 +653,7 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
 .band { margin: 0; padding-block: var(--s-section); }
 .band .photo { width: 100%; height: clamp(320px, 62vw, 82svh); object-fit: cover; }
 .band img.photo { display: block; }
-@media (max-width: 699px) { .band .photo { height: 70svh; } }
+@media (max-width: 699px) { .band .photo { height: 52svh; } }
 
 /* ---------- Kako radim: lijevo fiksno, desno koraci koji se pale dok skrolaš ---------- */
 .how {
@@ -972,6 +972,11 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
 .ft__up { color: var(--c-ink); display: inline-flex; align-items: center; gap: 0.4em; }
 .ft__up svg { width: 10px; height: 10px; }
 @media (prefers-reduced-motion: reduce) { .ft__box, .ft__box i, .ft__mail { transition: none; } }
+/* Tablet i telefon: veća površina za prst na linkovima u zaglavlju i podnožju (izgled isti). */
+@media (max-width: 1099px) {
+  .hdr__nav a { display: inline-block; padding-block: 13px; }
+  .ft__item { min-height: 44px; }
+}
 @media (max-width: 1099px) {
   .ft__top { justify-content: flex-start; }
   .ft__bottom { grid-template-columns: 1fr; row-gap: var(--sp-6); margin-top: 96px; }

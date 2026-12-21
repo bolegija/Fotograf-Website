@@ -74,7 +74,6 @@ export function Header() {
       </nav>
       <a className="hdr__role" href="/">
         <span className="hdr__name">{site.name}</span>
-        <span className="hdr__job">{site.role}</span>
       </a>
       <a className="pill" href={CONTACT}><span>{cta}</span></a>
 
