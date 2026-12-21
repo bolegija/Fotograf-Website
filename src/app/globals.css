@@ -252,7 +252,7 @@ p { text-wrap: pretty; }
 
 /* ---------- Hero ---------- */
 .hero {
-  --ph: clamp(240px, calc(100svh - 440px), 540px); /* visina glavne fotografije: hero je sada fotografija, bez velikog imena */
+  --ph: clamp(240px, calc(100svh - 480px), 540px); /* visina glavne fotografije: hero je sada fotografija, bez velikog imena */
   position: relative; min-height: 100svh;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
   grid-template-rows: auto minmax(24px, 1fr) auto auto auto;
@@ -301,7 +301,7 @@ p { text-wrap: pretty; }
 .hero__title {
   grid-column: 1 / span 8; grid-row: 4; align-self: end; margin-top: var(--sp-6);
   font-family: var(--f-display); font-weight: 300; color: var(--c-ink);
-  font-size: min(6.25vw, 10svh); /* oko 90 px na 1440 */ line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; max-width: 11em;
+  font-size: min(6.25vw, 10svh); /* oko 90 px na 1440 */ line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; max-width: 8.5em; /* uvijek dva reda */
 }
 .welcome {
   grid-column: 9 / -1; grid-row: 4; align-self: end; justify-self: end; max-width: 23rem; margin-top: var(--sp-6);
