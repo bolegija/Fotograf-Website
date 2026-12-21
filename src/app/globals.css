@@ -46,7 +46,7 @@
 }
 @media (min-width: 700px) { :root { --margin: 36px; --gutter: 24px; } }
 /* Manji ekrani, manji razmaci: sekcije i zaglavlja sekcija se skupljaju na tabletu i telefonu. */
-@media (max-width: 1099px) { :root { --s-section: 60px; --s-head: 44px; --s-intro: 20px; } }
+@media (max-width: 1099px) { :root { --s-section: 60px; --s-head: 44px; --s-intro: 16px; } }
 @media (max-width: 699px) { :root { --s-section: 48px; --s-head: 36px; } }
 @media (min-width: 1280px) { :root { --margin: 48px; } }
 
