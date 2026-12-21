@@ -28,7 +28,8 @@ export function Header() {
     const update = () => {
       raf = 0;
       const y = scrollY;
-      if (y < innerHeight * 0.6) setMode('top');
+      // Na telefonu traka postane fiksna čim se krene skrolati i više ne nestaje.
+      if (y < (matchMedia('(max-width: 767px)').matches ? 8 : innerHeight * 0.6)) setMode('top');
       else if (y > last + 4) setMode('hidden');
       else if (y < last - 4) setMode('shown');
       last = y;
@@ -59,6 +60,8 @@ export function Header() {
   }, []);
 
   return (
+    <>
+    {open && <button type="button" className="menu__scrim" aria-label="Zatvori meni" tabIndex={-1} onClick={() => setOpen(false)} />}
     <header className={`hdr hdr--${open ? 'shown' : mode}${open ? ' is-open' : ''}`}>
       <nav className="hdr__nav" aria-label="Glavna navigacija">
         <ul>
@@ -95,5 +98,6 @@ export function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }

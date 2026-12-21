@@ -39,13 +39,14 @@
   --sp-6: 32px;  /* uvod → sporedni blok (dugme, lista); redovi forme */
   --sp-7: 48px;  /* sadržaj → završna rečenica ili link sekcije */
   --s-section: clamp(72px, 8vw, 128px);   /* gore i dolje u SVAKOJ sekciji; razmak između dvije sekcije je 2× ovo */
-  --s-head: clamp(48px, 5vw, 80px);       /* od zaglavlja sekcije do sadržaja */
+  --s-head: clamp(48px, 5vw, 80px);
+  --s-intro: 24px;                         /* od naslova sekcije (h2) do uvodnog teksta */       /* od zaglavlja sekcije do sadržaja */
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (min-width: 700px) { :root { --margin: 36px; --gutter: 24px; } }
 /* Manji ekrani, manji razmaci: sekcije i zaglavlja sekcija se skupljaju na tabletu i telefonu. */
-@media (max-width: 1099px) { :root { --s-section: 60px; --s-head: 44px; } }
+@media (max-width: 1099px) { :root { --s-section: 60px; --s-head: 44px; --s-intro: 20px; } }
 @media (max-width: 699px) { :root { --s-section: 48px; --s-head: 36px; } }
 @media (min-width: 1280px) { :root { --margin: 48px; } }
 
@@ -200,6 +201,8 @@ p { text-wrap: pretty; }
 .hdr--hidden { translate: 0 -105%; }
 .hdr--shown .hdr__job { display: none; }
 @media (prefers-reduced-motion: reduce) { .hdr { transition: none; } }
+/* Telefon: traka se nikad ne sakrije. */
+@media (max-width: 767px) { .hdr--hidden { translate: none; } }
 
 /* Malo dugme u zaglavlju: obrub, na hover se napuni crnom. */
 .pill {
@@ -221,7 +224,7 @@ p { text-wrap: pretty; }
 .pill:hover::before { transform: none; }
 }
 .pill:active { scale: 0.97; }
-.hdr__toggle { display: none; }
+.hdr__toggle, .menu__scrim { display: none; }
 .menu[hidden] { display: none; }
 
 @media (max-width: 1099px) {
@@ -238,19 +241,24 @@ p { text-wrap: pretty; }
     border: 1px solid var(--c-ink); border-radius: 999px; color: var(--c-ink);
     text-transform: uppercase; letter-spacing: 0.06em; position: relative; z-index: 2;
   }
+  /* Meni se spušta ispod trake (ne preko cijelog ekrana); ispod njega je zatamnjena stranica. */
   .menu {
-    position: fixed; inset: 0; z-index: 1; display: grid; align-content: space-between;
-    padding: 104px var(--margin) 28px; background: var(--c-bg); text-transform: none; letter-spacing: 0;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 1; display: grid; gap: var(--sp-6);
+    padding: var(--sp-3) var(--margin) var(--sp-6); background: var(--c-bg); border-bottom: 1px solid var(--c-line);
+    text-transform: none; letter-spacing: 0; max-height: calc(100svh - 72px); overflow-y: auto;
   }
-  .menu ul { display: grid; gap: 2px; }
-  .menu ul a { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.6rem, 12vw, 3.6rem); line-height: 1.1; color: var(--c-ink); }
-  .menu__foot { display: grid; gap: 18px; }
+  .menu__scrim { display: block; position: fixed; inset: 0; z-index: 19; border: 0; padding: 0; background: rgb(14 14 14 / 0.35); }
+  html.motion .menu__scrim { animation: fade 0.35s var(--ease); }
+  .menu ul { display: grid; }
+  .menu ul a { display: block; padding: 6px 0; font-family: var(--f-display); font-weight: 300; font-size: 2rem; line-height: 1.15; color: var(--c-ink); }
+  html.motion .menu:not([hidden]) { animation: rise 0.35s var(--ease); }
+  .menu__foot { display: grid; gap: var(--sp-3); }
   .menu__foot .btn { width: 100%; }
   .menu__foot p { display: flex; gap: 20px; font-size: var(--t-small); font-weight: 400; color: var(--c-ink); }
   .menu__foot p a { display: inline-flex; align-items: center; min-height: 44px; }
   .menu__time { font-size: var(--t-label); color: var(--c-muted); }
   /* Otvoren meni: bez zamućenja i pomaka, jer bi oni zarobili meni u visini trake (fixed bi se računao od zaglavlja). */
-  .hdr.is-open { background: var(--c-bg); border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; translate: none; }
+  .hdr.is-open { background: var(--c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; translate: none; }
 }
 
 /* ---------- Hero ---------- */
@@ -357,7 +365,8 @@ html.motion .welcome, html.motion .hero__title { animation: nudge 0.9s var(--eas
     grid-template-columns: 1fr; grid-template-rows: auto minmax(16px, 1fr) auto auto auto auto auto;
     padding-top: 96px; padding-bottom: 16px; min-height: 100svh;
   }
-  .cats { grid-column: 1; justify-self: center; font-size: clamp(1.35rem, 6vw, 1.7rem); column-gap: 0.5em; }
+  .cats { grid-column: 1; justify-self: center; font-size: clamp(1.35rem, 6vw, 1.7rem); column-gap: 0.5em; line-height: 1.1; }
+  .cats a { min-height: 0; } /* manji razmak između dva reda kategorija */
   /* Telefon: jedna fotografija preko cijele širine, ostale tri se ne prikazuju. */
   .strip { grid-column: 1; }
   .strip li { flex: 1; }
@@ -653,7 +662,7 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
 }
 .how__aside { grid-column: 1 / span 5; }
 .how__sticky { position: sticky; top: clamp(32px, 8vh, 88px); }
-.how__intro { margin-top: var(--sp-5); }
+.how__intro { margin-top: var(--s-intro); }
 .how__sticky .eyebrow { margin-bottom: 18px; }
 .how__stage { margin-top: var(--sp-7); display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: end; }
 .how__frame {
@@ -756,7 +765,7 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
   display: grid; grid-template-rows: auto 1fr; justify-items: center;
   padding: var(--s-section) var(--margin) var(--sp-7);
 }
-.tst__head { display: grid; justify-items: center; gap: var(--sp-5); text-align: center; }
+.tst__head { display: grid; justify-items: center; gap: var(--s-intro); text-align: center; }
 .tst__head .h2 { margin-left: 0; }
 .tst__stage { position: relative; width: 100%; }
 .tst__card {
@@ -809,7 +818,7 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
 .faq { grid-template-rows: auto auto 1fr; }
 .faq__head { grid-column: 1 / span 4; grid-row: 1; }
 .faq__head .eyebrow { margin-bottom: 18px; }
-.faq__head .head__text { margin-top: var(--sp-5); max-width: 20rem; }
+.faq__head .head__text { margin-top: var(--s-intro); max-width: 20rem; }
 .faq__btn { grid-column: 1 / span 4; grid-row: 2; justify-self: start; margin-top: var(--sp-6); }
 .faq__list { grid-column: 6 / -1; grid-row: 1 / span 3; border-top: 1px solid var(--c-line-2); }
 .faq__item { border-bottom: 1px solid var(--c-line-2); }
@@ -851,7 +860,7 @@ html.motion .lb[open] { animation: fade 0.4s var(--ease); }
 .ct--page { min-height: 100svh; padding-top: calc(var(--s-section) + 48px); }
 .ct__info { grid-column: 1 / span 4; }
 .ct__info .eyebrow { margin-bottom: 18px; }
-.ct__info .head__text { margin-top: var(--sp-5); max-width: 22rem; }
+.ct__info .head__text { margin-top: var(--s-intro); max-width: 22rem; }
 .ct__list { margin-top: var(--sp-6); display: grid; gap: var(--sp-4); }
 .ct__list dt { font-size: var(--t-micro); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
 .ct__list dd a { display: inline-block; padding-block: 11px; } /* 44 px za prst, a linija tik ispod teksta */
@@ -984,7 +993,7 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
 /* ---------- Telefon: zajedničko ---------- */
 @media (max-width: 699px) { :root { --t-micro: 0.75rem; } }
 @media (max-width: 899px) {
-  .head { grid-template-columns: 1fr; row-gap: var(--sp-5); }
+  .head { grid-template-columns: 1fr; row-gap: var(--s-intro); }
   .head .eyebrow { margin-bottom: 0; }
   .head .h2, .head .head__text { grid-column: 1; justify-self: start; padding-bottom: 0; }
 }
