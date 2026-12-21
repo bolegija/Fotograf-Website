@@ -1,12 +1,9 @@
 import type { CSSProperties } from 'react';
 import { cta, hero, site } from '@/data/site';
 import { Photo } from './Photo';
-import { TYPE, workId } from '@/lib/prefill';
+import { CONTACT, TYPE, workId } from '@/lib/prefill';
 
 export function Hero() {
-  const words = site.name.split(' ');
-  const longest = Math.max(...words.map((w) => w.length));
-
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <h1 id="hero-title" className="sr-only">{site.name}, {site.role.toLowerCase()}</h1>
@@ -29,15 +26,9 @@ export function Hero() {
         ))}
       </ul>
 
-      <p className="hero__name" aria-hidden="true" style={{ '--w': longest } as CSSProperties}>
-        {words.map((w, i) => (
-          <span key={w + i} style={{ '--i': i } as CSSProperties}><span>{w}</span></span>
-        ))}
-      </p>
-
       <div className="welcome">
         <p><strong>{hero.lead}</strong> {hero.body}</p>
-        <a className="btn btn--solid" href="#upit"><span>{cta}</span></a>
+        <a className="btn btn--solid" href={CONTACT}><span>{cta}</span></a>
       </div>
 
       <p className="foot foot--l">{site.city}. {hero.place}. {hero.reply}.</p>

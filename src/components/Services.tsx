@@ -1,6 +1,6 @@
 'use client';
 import { cta, services } from '@/data/site';
-import { prefill, TYPE } from '@/lib/prefill';
+import { contactHref, TYPE } from '@/lib/prefill';
 import { Arrow } from './Arrow';
 import { Photo } from './Photo';
 
@@ -17,9 +17,8 @@ export function Services() {
         {services.items.map((s, i) => (
           <li key={s.name} className="svc__row">
             <a
-              href="#upit"
+              href={contactHref({ type: TYPE[s.name], label: s.name })}
               className="svc__link"
-              onClick={() => prefill({ type: TYPE[s.name], label: s.name })}
               aria-label={`${s.name}: ${s.text} Trajanje: ${s.meta}. ${cta}.`}
             >
               <span className="svc__i" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -35,7 +34,7 @@ export function Services() {
 
       <div className="svc__outro">
         <p>{services.outro}</p>
-        <a className="btn btn--line" href="#upit" onClick={() => prefill({ type: 'Nešto drugo', label: 'Nešto drugo' })}><span>{cta}</span></a>
+        <a className="btn btn--line" href={contactHref({ type: 'Nešto drugo', label: 'Nešto drugo' })}><span>{cta}</span></a>
       </div>
     </section>
   );

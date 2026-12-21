@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { CONTACT } from '@/lib/prefill';
 import { cta, hero, nav, site } from '@/data/site';
 
 /**
@@ -39,10 +40,12 @@ export function Header() {
 
   // Meni prati sekciju koja je na sredini ekrana.
   useEffect(() => {
-    const els = nav.map((n) => document.getElementById(n.href.slice(1))).filter(Boolean) as HTMLElement[];
+    // Na stranici Kontakt je označen Kontakt; na početnoj prati sekciju koja je na sredini ekrana.
+    if (location.pathname.startsWith('/kontakt')) { setCurrent('/kontakt/'); return; }
+    const els = nav.map((n) => document.getElementById(n.href.split('#')[1] ?? '')).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
-        const id = '#' + e.target.id;
+        const id = '/#' + e.target.id;
         if (e.isIntersecting) setCurrent(id);
         else setCurrent((c) => (c === id ? '' : c));
       }),
@@ -66,11 +69,11 @@ export function Header() {
           ))}
         </ul>
       </nav>
-      <a className="hdr__role" href="#top">
+      <a className="hdr__role" href="/">
         <span className="hdr__name">{site.name}</span>
         <span className="hdr__job">{site.role}</span>
       </a>
-      <a className="pill" href="#upit"><span>{cta}</span></a>
+      <a className="pill" href={CONTACT}><span>{cta}</span></a>
 
       <button className="hdr__toggle" type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
         {open ? 'Zatvori' : 'Meni'}
@@ -82,7 +85,7 @@ export function Header() {
           ))}
         </ul>
         <div className="menu__foot">
-          <a className="btn btn--solid" href="#upit" onClick={() => setOpen(false)}>{cta}</a>
+          <a className="btn btn--solid" href={CONTACT} onClick={() => setOpen(false)}>{cta}</a>
           <p>
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>

@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState, type CSSProperties } from 'react';
 import { cta, gallery, site } from '@/data/site';
-import { workId } from '@/lib/prefill';
+import { CONTACT, workId } from '@/lib/prefill';
 import { Photo } from './Photo';
 
 type Frame = { src: string; alt: string; title: string; type: string; n: number; of: number };
@@ -61,7 +61,7 @@ export function Gallery() {
       </ul>
 
       <div className="works__foot">
-        <a className="btn btn--line" href="#upit"><span>{cta}</span></a>
+        <a className="btn btn--line" href={CONTACT}><span>{cta}</span></a>
         <a className="link link--line works__more" href={site.instagram} target="_blank" rel="noopener noreferrer">{gallery.more}</a>
       </div>
 
@@ -88,7 +88,7 @@ export function Gallery() {
               <span className="tabular">{f.of > 1 ? `${f.n} / ${f.of}` : `${cur + 1} / ${frames.length}`}</span>
             </span>
           </figcaption>
-          <a className="lb__cta link link--line" href="#upit" onClick={close}>Sviđa vam se? {cta}</a>
+          <a className="lb__cta link link--line" href={CONTACT}>Sviđa vam se? {cta}</a>
         </figure>
         <button type="button" className="lb__btn lb__prev" onClick={() => step(-1)} aria-label="Prethodna fotografija">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>

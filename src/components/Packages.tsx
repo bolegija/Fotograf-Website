@@ -1,6 +1,6 @@
 'use client';
 import { cta, packages } from '@/data/site';
-import { prefill } from '@/lib/prefill';
+import { contactHref } from '@/lib/prefill';
 
 export function Packages() {
   return (
@@ -22,13 +22,8 @@ export function Packages() {
             </ul>
             <a
               className={`btn ${p.featured ? 'btn--invert' : 'btn--line'} pkg__btn`}
-              href="#upit"
+              href={contactHref({ type: p.name.startsWith('Vjenčanje') ? 'Vjenčanje' : '', label: p.name, pkg: p.name, price: p.price })}
               aria-label={`${cta}: paket ${p.name}`}
-              onClick={() => prefill({
-                type: p.name.startsWith('Vjenčanje') ? 'Vjenčanje' : '',
-                message: `Zanima me paket ${p.name} (${p.price}).`,
-                label: `paket ${p.name}, ${p.price}`,
-              })}
             >
               <span>{cta}</span>
             </a>

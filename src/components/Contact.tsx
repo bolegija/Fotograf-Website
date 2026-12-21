@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { contact, cta, site } from '@/data/site';
-import { PREFILL_EVENT, type Prefill } from '@/lib/prefill';
+import { readPrefill } from '@/lib/prefill';
 
 type Errors = Partial<Record<'name' | 'email' | 'type', string>>;
 
+/** Forma za upit. Stoji na svojoj stranici (/kontakt/), pa je naslov h1. */
 export function Contact() {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -12,22 +13,15 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
 
-  // Usluge i Paketi popunjavaju vrstu proslave i poruku, uvijek zajedno, da upit ne bude kontradiktoran.
+  // Izbor iz Usluga ili Paketa stiže kroz adresu stranice; vrsta proslave i poruka se popune zajedno.
   const [picked, setPicked] = useState('');
   useEffect(() => {
-    const on = (e: Event) => {
-      const { type = '', message, label } = (e as CustomEvent<Prefill>).detail;
-      const f = form.current;
-      if (!f) return;
-      (f.elements.namedItem('type') as HTMLSelectElement).value = type;
-      const ta = f.elements.namedItem('message') as HTMLTextAreaElement;
-      if (message) { if (!ta.value.trim() || ta.value.startsWith('Zanima me paket')) ta.value = message; }
-      else if (ta.value.startsWith('Zanima me paket')) ta.value = '';
-      setPicked(label);
-      setErrors((x) => ({ ...x, type: undefined }));
-    };
-    addEventListener(PREFILL_EVENT, on);
-    return () => removeEventListener(PREFILL_EVENT, on);
+    const p = readPrefill(location.search);
+    const f = form.current;
+    if (!p || !f) return;
+    (f.elements.namedItem('type') as HTMLSelectElement).value = p.type;
+    if (p.message) (f.elements.namedItem('message') as HTMLTextAreaElement).value = p.message;
+    setPicked(p.label);
   }, []);
 
   function clearPick() {
@@ -37,6 +31,7 @@ export function Contact() {
     const ta = f.elements.namedItem('message') as HTMLTextAreaElement;
     if (ta.value.startsWith('Zanima me paket')) ta.value = '';
     setPicked('');
+    history.replaceState(null, '', location.pathname); // izbor više ne ostaje u adresi
   }
 
   // Greška nestane čim se polje ispravi.
@@ -80,9 +75,9 @@ export function Contact() {
   const wa = draft ? `${site.whatsapp}?text=${encodeURIComponent(`${draft.subject}\n\n${draft.body}`)}` : site.whatsapp;
 
   return (
-    <section className="ct" id="kontakt" aria-labelledby="ct-title">
+    <section className="ct ct--page" id="kontakt" aria-labelledby="ct-title">
       <div className="ct__info">
-        <h2 id="ct-title" className="h2">{contact.title}</h2>
+        <h1 id="ct-title" className="h2">{contact.title}</h1>
         <p className="head__text">{contact.text}</p>
         <dl className="ct__list">
           <div><dt>WhatsApp</dt><dd><a className="link link--ink" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Pošaljite poruku</a></dd></div>

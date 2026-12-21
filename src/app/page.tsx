@@ -8,7 +8,6 @@ import { Band } from '@/components/Band';
 import { About } from '@/components/About';
 import { Testimonials } from '@/components/Testimonials';
 import { Faq } from '@/components/Faq';
-import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 
 export default function Home() {
@@ -20,13 +19,12 @@ export default function Home() {
         <Hero />
         <Gallery />
         <Services />
+        <Testimonials />
         <Packages />
         <Band />
         <Process />
         <About />
-        <Testimonials />
         <Faq />
-        <Contact />
       </main>
       <Footer />
     </>

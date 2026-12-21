@@ -1,5 +1,6 @@
 'use client';
 import type { MouseEvent } from 'react';
+import { CONTACT } from '@/lib/prefill';
 import { cta, faq } from '@/data/site';
 
 const DURATION = 300;
@@ -49,7 +50,7 @@ export function Faq() {
       </div>
 
       {/* Dugme ide poslije pitanja (redoslijed tabulatora), a na računaru stoji ispod uvoda. */}
-      <a className="btn btn--line faq__btn" href="#upit"><span>{cta}</span></a>
+      <a className="btn btn--line faq__btn" href={CONTACT}><span>{cta}</span></a>
     </section>
   );
 }

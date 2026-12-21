@@ -13,11 +13,11 @@ export const site = {
 
 // Glavni meni i meni u podnožju (isti redoslijed kao sekcije na stranici).
 export const nav = [
-  { href: '#radovi', label: 'Radovi' },
-  { href: '#usluge', label: 'Usluge' },
-  { href: '#paketi', label: 'Paketi' },
-  { href: '#o-meni', label: 'O meni' },
-  { href: '#kontakt', label: 'Kontakt' },
+  { href: '/#radovi', label: 'Radovi' },
+  { href: '/#usluge', label: 'Usluge' },
+  { href: '/#paketi', label: 'Paketi' },
+  { href: '/#o-meni', label: 'O meni' },
+  { href: '/kontakt/', label: 'Kontakt' },
 ];
 
 // Jedan naziv za glavnu radnju, svuda na sajtu.
@@ -186,7 +186,7 @@ export const footer = {
   top: 'Na vrh',
   // PLACEHOLDER: stranice još ne postoje. Upisati prave adrese (npr. '/privatnost/') kad se naprave.
   legal: [
-    { label: 'Politika privatnosti', href: '#top' },
-    { label: 'Uslovi korištenja', href: '#top' },
+    { label: 'Politika privatnosti', href: '/' },
+    { label: 'Uslovi korištenja', href: '/' },
   ],
 };
