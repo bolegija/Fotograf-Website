@@ -44,6 +44,9 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (min-width: 700px) { :root { --margin: 36px; --gutter: 24px; } }
+/* Manji ekrani, manji razmaci: sekcije i zaglavlja sekcija se skupljaju na tabletu i telefonu. */
+@media (max-width: 1099px) { :root { --s-section: 60px; --s-head: 44px; } }
+@media (max-width: 699px) { :root { --s-section: 48px; --s-head: 36px; } }
 @media (min-width: 1280px) { :root { --margin: 48px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -340,9 +343,9 @@ html.motion .welcome, html.motion .hero__title { animation: nudge 0.9s var(--eas
   .strip li:first-child { margin-right: 0; flex: 1; } /* sve četiri iste veličine */
   .strip { align-items: stretch; }
   .strip .frame, .strip li:first-child .frame { width: 100%; height: 100%; aspect-ratio: auto; min-height: calc((100vw - 2 * var(--margin)) / 2.6); }
-  .hero__title { grid-column: 1 / -1; grid-row: 4; font-size: clamp(3.4rem, 9vw, 6rem); margin-top: var(--sp-6); }
+  .hero__title { grid-column: 1 / -1; grid-row: 4; font-size: clamp(3.4rem, 9vw, 6rem); margin-top: var(--sp-5); }
   .welcome {
-    grid-column: 1 / -1; grid-row: 5; justify-self: stretch; max-width: none; margin-top: var(--sp-6);
+    grid-column: 1 / -1; grid-row: 5; justify-self: stretch; max-width: none; margin-top: var(--sp-5);
     grid-template-columns: minmax(0, 30rem) auto; justify-content: space-between; align-items: end; column-gap: var(--sp-6);
   }
   .foot { grid-row: 6; }
