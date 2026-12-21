@@ -301,7 +301,7 @@ p { text-wrap: pretty; }
 .hero__title {
   grid-column: 1 / span 8; grid-row: 4; align-self: end; margin-top: var(--sp-6);
   font-family: var(--f-display); font-weight: 300; color: var(--c-ink);
-  font-size: min(5.4vw, 9svh); line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; max-width: 11em;
+  font-size: min(7.6vw, 12.5svh); line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; max-width: 11em;
 }
 .welcome {
   grid-column: 9 / -1; grid-row: 4; align-self: end; justify-self: end; max-width: 23rem; margin-top: var(--sp-6);
@@ -339,7 +339,7 @@ html.motion .welcome, html.motion .hero__title { animation: nudge 0.9s var(--eas
   .strip li:first-child { margin-right: 0; flex: 1.7; }
   .strip { align-items: stretch; }
   .strip .frame, .strip li:first-child .frame { width: 100%; height: 100%; aspect-ratio: auto; min-height: calc((100vw - 2 * var(--margin)) / 2.6); }
-  .hero__title { grid-column: 1 / -1; grid-row: 4; font-size: clamp(3rem, 7.6vw, 5rem); margin-top: var(--sp-6); }
+  .hero__title { grid-column: 1 / -1; grid-row: 4; font-size: clamp(3.8rem, 10.5vw, 7rem); margin-top: var(--sp-6); }
   .welcome {
     grid-column: 1 / -1; grid-row: 5; justify-self: stretch; max-width: none; margin-top: var(--sp-6);
     grid-template-columns: minmax(0, 30rem) auto; justify-content: space-between; align-items: end; column-gap: var(--sp-6);
@@ -359,7 +359,7 @@ html.motion .welcome, html.motion .hero__title { animation: nudge 0.9s var(--eas
   .strip li { flex: 1; }
   .strip li:not(:first-child) { display: none; }
   .strip li:first-child .frame { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 44svh; }
-  .hero__title { grid-column: 1; grid-row: 4; font-size: clamp(2.4rem, 11vw, 3.2rem); margin-top: var(--sp-5); }
+  .hero__title { grid-column: 1; grid-row: 4; font-size: clamp(2.9rem, 14vw, 4.2rem); margin-top: var(--sp-5); }
   .welcome { grid-column: 1; grid-row: 5; justify-self: stretch; max-width: none; margin-top: var(--sp-5); gap: var(--sp-5); }
   .welcome .btn { width: 100%; }
   .foot { grid-column: 1; margin-top: var(--sp-5); }

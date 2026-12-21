@@ -29,7 +29,7 @@ export const hero = {
   place: 'Snimam i van grada',
   reply: 'Odgovaram u roku od 24 sata',
   // Naslov u heroju (h1). Ime je u zaglavlju i podnožju, pa se ovdje ne ponavlja.
-  title: 'Vaše slavlje, ispričano fotografijama',
+  title: 'Trenuci koji ostaju zauvijek',
   lead: 'Snimam vjenčanja, rođendane i porodična slavlja.',
   body: 'Vi slavite s gostima, a ja bilježim suze, smijeh i sitnice koje ćete tek na fotografijama primijetiti.',
   note: 'Slobodni termini za 2027.', // PLACEHOLDER
