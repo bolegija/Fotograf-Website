@@ -190,6 +190,12 @@ export const closing = {
 
 export const footer = {
   top: 'Na vrh',
+  // Tri fotografije lijevo u podnožju; rašire se u lepezu kad podnožje uđe u ekran.
+  photos: [
+    { src: '', alt: 'Mladenka s buketom' }, // PLACEHOLDER
+    { src: '', alt: 'Torta sa svjećicama' }, // PLACEHOLDER
+    { src: '', alt: 'Ples na proslavi' }, // PLACEHOLDER
+  ],
   // PLACEHOLDER: stranice još ne postoje. Upisati prave adrese (npr. '/privatnost/') kad se naprave.
   legal: [
     { label: 'Politika privatnosti', href: '/' },

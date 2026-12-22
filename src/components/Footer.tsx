@@ -1,6 +1,7 @@
 import { Year } from './Year';
 import type { ReactNode } from 'react';
 import { footer, nav, site } from '@/data/site';
+import { FooterStack } from './FooterStack';
 
 
 function Item({ href, children, ext }: { href: string; children: ReactNode; ext?: boolean }) {
@@ -18,6 +19,7 @@ export function Footer() {
   return (
     <footer className="ft">
       <div className="ft__top">
+        <FooterStack />
         <nav className="ft__col ft__col--nav" aria-label="Navigacija u podnožju">
           <ul>{nav.map((n) => <Item key={n.href} href={n.href}>{n.label}</Item>)}</ul>
         </nav>
@@ -34,7 +36,7 @@ export function Footer() {
       </div>
 
       <div className="ft__bottom">
-        <p className="ft__name" aria-hidden="true">{site.name}</p>
+        <a className="ft__name" href="/">{site.name}</a>
         <ul className="ft__legal">
           <li>© {site.name}, <Year /></li>
           <li>{site.role}</li>
