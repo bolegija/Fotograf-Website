@@ -18,7 +18,14 @@ export function Contact() {
   useEffect(() => {
     const p = readPrefill(location.search);
     const f = form.current;
-    if (!p || !f) return;
+    if (!f) return;
+    // Iz završnog poziva na početnoj stižu vrsta i datum (?vrsta=…&datum=2027-06-12).
+    const q = new URLSearchParams(location.search);
+    const dt = q.get('datum');
+    if (dt && /^\d{4}-\d{2}-\d{2}$/.test(dt)) (f.elements.namedItem('date') as HTMLInputElement).value = dt;
+    const vr = q.get('vrsta');
+    if (vr && contact.types.includes(vr)) (f.elements.namedItem('type') as HTMLSelectElement).value = vr;
+    if (!p) return;
     (f.elements.namedItem('type') as HTMLSelectElement).value = p.type;
     if (p.message) (f.elements.namedItem('message') as HTMLTextAreaElement).value = p.message;
     setPicked(p.label);
