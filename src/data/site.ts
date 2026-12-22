@@ -24,21 +24,16 @@ export const nav = [
 export const cta = 'Pošalji upit';
 
 export const hero = {
-  // Kategorije u kurzivu na vrhu; svaka vodi na galeriju.
-  categories: ['Vjenčanja', 'Rođendani', 'Krštenja', 'Porodična slavlja', 'Punoljetstva', 'Portreti'],
-  place: 'Snimam i van grada',
+  // Naslov (h1) kaže šta se nudi, da ga razumije i neko ko vidi samo njega.
+  title: 'Fotograf za vjenčanja, rođendane i slavlja',
+  body: 'Vi slavite s gostima, a ja bilježim suze, smijeh i sitnice koje ćete tek na fotografijama primijetiti. Snimam u Sarajevu i van grada.', // PLACEHOLDER: grad
   reply: 'Odgovaram u roku od 24 sata',
-  // Naslov u heroju (h1). Ime je u zaglavlju i podnožju, pa se ovdje ne ponavlja.
-  title: 'Trenuci koji ostaju zauvijek',
-  lead: 'Snimam vjenčanja, rođendane i porodična slavlja.',
-  body: 'Vi slavite s gostima, a ja bilježim suze, smijeh i sitnice koje ćete tek na fotografijama primijetiti.',
-  note: 'Slobodni termini za 2027.', // PLACEHOLDER
-  // Četiri fotografije: jedna lijevo, tri desno. Dodajte fajl u /public/photos i upišite putanju u src.
+  // Red od četiri fotografije ispod dugmeta. Dodajte fajl u /public/photos i upišite putanju u src.
   photos: [
-    { src: '', alt: 'Mladenci u prvom plesu' }, // PLACEHOLDER: lijevo
-    { src: '', alt: 'Detalj buketa i burmi' }, // PLACEHOLDER: desno 1
-    { src: '', alt: 'Gosti nazdravljaju na proslavi' }, // PLACEHOLDER: desno 2
-    { src: '', alt: 'Dijete puše svjećice na torti' }, // PLACEHOLDER: desno 3
+    { src: '', alt: 'Mladenci u prvom plesu' }, // PLACEHOLDER
+    { src: '', alt: 'Detalj buketa i burmi' }, // PLACEHOLDER
+    { src: '', alt: 'Gosti nazdravljaju na proslavi' }, // PLACEHOLDER
+    { src: '', alt: 'Dijete puše svjećice na torti' }, // PLACEHOLDER
   ],
 };
 
