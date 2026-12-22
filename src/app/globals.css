@@ -926,7 +926,7 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
 
 /* Tri fotografije lijevo: složene u gomilicu, pa se rašire u lepezu kad podnožje uđe u ekran. */
 .ft__stack {
-  --w: clamp(180px, 20vw, 288px);
+  --w: clamp(128px, 14vw, 200px);
   position: relative; margin-right: auto; width: calc(var(--w) * 2.36); height: calc(var(--w) * 1.25 + 24px);
 }
 .ft__stack li {
@@ -970,7 +970,7 @@ html.motion .ft__stack:not(.is-in) li { translate: 0 16px; rotate: 0deg; transit
 }
 @media (max-width: 699px) {
   .ft__top { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-4); }
-  .ft__stack { grid-column: 1 / -1; margin-bottom: 0; --w: calc((100vw - 2 * var(--margin)) / 2.4); }
+  .ft__stack { grid-column: 1 / -1; margin-bottom: 0; --w: calc((100vw - 2 * var(--margin)) / 3.4); }
   .ft__col--nav { grid-column: 1; } .ft__col--soc { grid-column: 2; } .ft__col--legal { grid-column: 1 / -1; }
   .ft__legal { flex-direction: column; align-items: flex-start; gap: 0; }
   .ft__legal a, .ft__up { display: inline-flex; align-items: center; min-height: 44px; }
