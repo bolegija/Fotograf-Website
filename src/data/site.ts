@@ -183,13 +183,10 @@ export const contact = {
 // Podnožje.
 // Završni poziv prije podnožja (samo na početnoj).
 export const closing = {
-  // Završni poziv prije podnožja: fotografija lijevo, desno naslov i mini forma (vrsta + datum) koja vodi na Kontakt već popunjena.
-  photo: { src: '', alt: 'Mladenci drže se za ruke na proslavi' }, // PLACEHOLDER
-  title: ['Imate datum?', 'Provjerimo da li je slobodan.'],
-  text: 'Izaberite vrstu proslave i datum. Na sljedećoj stranici dopišete ostalo, a ja javim da li sam slobodan.',
-  button: 'Provjeri termin',
-  reply: 'Odgovaram u roku od 24 sata.',
-  whatsapp: 'Radije pišete poruku?',
+  // Završni poziv (close-photo): naslov, jedna rečenica i glavno dugme u redu, ispod široka fotografija bez teksta.
+  title: 'Provjerimo da li je vaš datum slobodan',
+  text: 'Odgovaram u roku od 24 sata. Upit vas ni na šta ne obavezuje.',
+  photo: { src: '', alt: 'Mladenci i gosti na plesnom podiju pred kraj večeri' }, // PLACEHOLDER: ne ista kao u heroju
 };
 
 export const footer = {
