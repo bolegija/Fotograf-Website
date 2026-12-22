@@ -36,7 +36,6 @@ export function Footer() {
       </div>
 
       <div className="ft__bottom">
-        <a className="ft__name" href="/">{site.name}</a>
         <ul className="ft__legal">
           <li>© {site.name}, <Year /></li>
           <li>{site.role}</li>
