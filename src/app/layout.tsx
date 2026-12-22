@@ -1,4 +1,3 @@
-import { SmoothScroll } from '@/components/SmoothScroll';
 import type { Metadata, Viewport } from 'next';
 import '@fontsource/cormorant/300.css';
 import '@fontsource/cormorant/400.css';
@@ -47,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: flags }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body>{children}<SmoothScroll /></body>
+      <body>{children}</body>
     </html>
   );
 }

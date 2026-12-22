@@ -1,62 +1,44 @@
 'use client';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { cta, hero } from '@/data/site';
 import { Photo } from './Photo';
 import { CONTACT } from '@/lib/prefill';
 
-// Brzine fotografija pri skrolu (u % njihove visine): svaka putuje svojim tempom, kao na Locomotive sajtovima.
-const SPEED = [-6, -14, -3, -10];
-
+/**
+ * Hero: naslov, tekst, dugme i rok odgovora, a ispod njih traka fotografija koja polako i bez kraja
+ * putuje ulijevo, kao vagoni. Traka ima dugme za pauzu; s mišem stane i dok je pokazivač iznad nje.
+ */
 export function Hero() {
-  const root = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    let revert = () => {};
-    let cancelled = false;
-    (async () => {
-      const { gsap } = await import('gsap');
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-      if (cancelled || !root.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const mm = gsap.matchMedia();
-      mm.add({ big: '(min-width: 700px)', motion: '(prefers-reduced-motion: no-preference)' }, (ctx) => {
-        const { big, motion } = ctx.conditions as { big: boolean; motion: boolean };
-        if (!motion) return;
-        const el = root.current!;
-        const k = big ? 1 : 0.5; // na telefonu upola mirnije
-        const st = { trigger: el, start: 'top top', end: 'bottom top', scrub: true };
-        el.querySelectorAll<HTMLElement>('.strip li').forEach((li, i) => {
-          gsap.to(li, { yPercent: SPEED[i] * k, ease: 'none', scrollTrigger: st });
-          // Fotografija unutar okvira klizi sporije od okvira, pa izgleda kao da gledamo kroz prozor.
-          gsap.fromTo(li.querySelector('.photo'), { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: st });
-        });
-        // Tekst zaostaje i blijedi, fotografije ga prestižu.
-        gsap.to(el.querySelectorAll('.hero__title, .hero__text, .hero__btn, .hero__reply'), {
-          y: 48 * k, opacity: 0, ease: 'none', stagger: 0.04,
-          scrollTrigger: { trigger: el, start: 'top top', end: '40% top', scrub: true },
-        });
-      });
-      revert = () => mm.revert();
-    })();
-    return () => { cancelled = true; revert(); };
-  }, []);
+  const [paused, setPaused] = useState(false);
+  const row = (copy: boolean) => (
+    <ul className="strip__row" aria-hidden={copy || undefined} aria-label={copy ? undefined : 'Izdvojene fotografije'}>
+      {/* Fotografije dva puta u svakoj polovini, da traka bude šira od i najvećeg ekrana. */}
+      {[...hero.photos, ...hero.photos].map((p, i) => {
+        const extra = copy || i >= hero.photos.length;
+        return (
+          <li key={i} aria-hidden={(!copy && extra) || undefined} style={{ '--i': i } as CSSProperties}>
+            <span className="frame">
+              <Photo src={p.src} alt={extra ? '' : p.alt} eager={!copy && i < 3} />
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   return (
-    <section ref={root} className="hero" id="top" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero__title">{hero.title}</h1>
       <p className="hero__text">{hero.body}</p>
       <a className="btn btn--solid hero__btn" href={CONTACT}><span>{cta}</span></a>
       <p className="hero__reply">{hero.reply}</p>
 
-      <ul className="strip" aria-label="Izdvojene fotografije">
-        {hero.photos.map((p, i) => (
-          <li key={p.alt} style={{ '--i': i } as CSSProperties}>
-            <span className="frame">
-              <Photo src={p.src} alt={p.alt} eager={i < 2} />
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className={`strip${paused ? ' is-paused' : ''}`}>
+        <div className="strip__track">{row(false)}{row(true)}</div>
+        <button type="button" className="strip__pause" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+          {paused ? 'Pokreni' : 'Pauza'}
+        </button>
+      </div>
     </section>
   );
 }
