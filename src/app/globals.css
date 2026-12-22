@@ -877,22 +877,25 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
   .ct__btn, .ct__alt .btn { width: 100%; }
 }
 
-/* ---------- Završni poziv: tamna traka, mali portret, naslov s jednom riječju u kurzivu ---------- */
-.cl {
-  display: grid; justify-items: center; text-align: center;
-  padding: calc(var(--s-section) * 1.25) var(--margin); background: var(--c-ink-soft); color: var(--c-bg);
-}
-.cl__me { display: block; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--c-frame); }
-.cl__me .photo { width: 100%; height: 100%; object-fit: cover; }
-.cl__me .photo__label { display: none; }
+/* ---------- Završni poziv: svijetao kao ostatak sajta. Krupan naslov lijevo, linija, tekst i dva dugmeta ---------- */
+.cl { padding: var(--s-section) var(--margin); }
 .cl__title {
-  display: grid; margin-top: var(--sp-5);
-  font-family: var(--f-display); font-weight: 300; font-size: var(--t-h2); line-height: 1; letter-spacing: -0.03em; text-wrap: balance;
+  display: grid; max-width: 14em;
+  font-family: var(--f-display); font-weight: 300; color: var(--c-ink);
+  font-size: min(6.25vw, 96px); line-height: 1.02; letter-spacing: -0.035em; margin-left: -0.04em;
 }
-.cl__title em { font-style: italic; font-weight: 400; }
-.cl__text { margin-top: var(--s-intro); max-width: 32rem; font-size: var(--t-small); line-height: 1.6; color: #b9b7b1; }
-.cl__btn { margin-top: var(--sp-6); }
-@media (max-width: 699px) { .cl__btn { align-self: stretch; justify-self: stretch; } }
+.cl__row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-5) var(--sp-7);
+  margin-top: var(--s-head); padding-top: var(--sp-5); border-top: 1px solid var(--c-ink-soft);
+}
+.cl__text { max-width: 26rem; font-size: var(--t-small); line-height: 1.6; color: var(--c-text); }
+.cl__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 1099px) { .cl__title { font-size: clamp(2.6rem, 8vw, 4.5rem); } }
+@media (max-width: 699px) {
+  .cl__title { font-size: clamp(2.4rem, 11vw, 3.25rem); }
+  .cl__actions { flex-direction: column; width: 100%; }
+  .cl__actions .btn { width: 100%; }
+}
 
 /* ---------- Podnožje: svijetlo, linija gore, kolone desno, veliko ime dolje lijevo ---------- */
 .ft { padding: var(--s-section) var(--margin) var(--sp-5); background: var(--c-bg); color: var(--c-ink); }

@@ -183,11 +183,10 @@ export const contact = {
 // Podnožje.
 // Završni poziv prije podnožja (samo na početnoj).
 export const closing = {
-  photo: { src: '', alt: 'Fotograf s fotoaparatom' }, // PLACEHOLDER: portret fotografa
-  lead: 'Imate datum?',
-  title: 'Provjerimo da li je',
-  accent: 'slobodan',
+  // Završni poziv prije podnožja: naslov u dva reda, ispod linije tekst i dva puta do upita.
+  title: ['Imate datum?', 'Provjerimo da li je slobodan.'],
   text: 'Odgovaram u roku od 24 sata. Upit vas ni na šta ne obavezuje.',
+  whatsapp: 'Pišite na WhatsApp',
 };
 
 export const footer = {
