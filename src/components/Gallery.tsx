@@ -35,6 +35,10 @@ export function Gallery() {
       <div className="head">
         <h2 id="works-title" className="h2">{gallery.title}</h2>
         <p className="head__text">{gallery.text}</p>
+        <div className="works__foot">
+          <a className="btn btn--line" href={CONTACT}><span>{cta}</span></a>
+          <a className="link link--line works__more" href={site.instagram} target="_blank" rel="noopener noreferrer">{gallery.more}</a>
+        </div>
       </div>
 
       <ul className="works__grid">
@@ -71,10 +75,6 @@ export function Gallery() {
         ))}
       </ul>
 
-      <div className="works__foot">
-        <a className="btn btn--line" href={CONTACT}><span>{cta}</span></a>
-        <a className="link link--line works__more" href={site.instagram} target="_blank" rel="noopener noreferrer">{gallery.more}</a>
-      </div>
 
       {gallery.lightbox && <dialog
         ref={dlg}

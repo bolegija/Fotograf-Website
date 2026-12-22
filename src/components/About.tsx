@@ -70,7 +70,7 @@ export function About() {
         </div>
       </div>
 
-      <h2 id="me-title" className="me__name">{site.name}</h2>
+      <h2 id="me-title" className="me__name">{about.name}</h2>
     </section>
   );
 }

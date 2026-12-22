@@ -994,3 +994,53 @@ html.motion .ft__stack:not(.is-in) li { translate: 0 16px; rotate: 0deg; transit
   .head .eyebrow { margin-bottom: 0; }
   .head .h2, .head .head__text { grid-column: 1; justify-self: start; padding-bottom: 0; }
 }
+
+/* ---------- Izmjene napravljene u pregledu (Ask Claude), prenesene u kod ---------- */
+
+/* Hero: traka fotografija u beskonačnoj petlji. Kopije se dodaju poslije ulaska (Hero.tsx). */
+.strip { display: flex; overflow: hidden; margin-inline: calc(-1 * var(--margin)); }
+.strip li { flex: 0 0 calc((100% - 3 * var(--sp-2)) / 4); }
+.strip.is-loop li { animation: strip-loop 48s linear infinite; }
+.strip li[aria-hidden] .frame { animation: none !important; }
+@keyframes strip-loop { to { translate: calc(-1 * var(--n, 4) * (100% + var(--sp-2))) 0; } }
+@media (max-width: 699px) {
+  .strip li:nth-child(n) { display: flex; flex-basis: calc((100% - var(--sp-2)) / 2); }
+  .strip.is-loop li { animation-duration: 32s; }
+}
+
+/* FAQ: dugme prije liste pitanja. */
+.faq__btn { order: 1; }
+.faq__list { order: 2; }
+
+/* Završni poziv: fotografija je pozadina s tamnim slojem, tekst centriran i svijetao. */
+.cl { position: relative; isolation: isolate; padding: 0; overflow: hidden; }
+.cl::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0e0e0e8c; pointer-events: none; }
+.cl__photo { position: absolute; inset: 0; z-index: -2; aspect-ratio: auto; }
+.cl__head {
+  min-height: min(88svh, 860px); margin-bottom: 0; padding: var(--s-section) var(--margin);
+  grid-template-columns: 1fr; justify-items: center; align-content: center; text-align: center;
+}
+.cl .cl__title { color: var(--c-bg); }
+.cl__text { color: #f4f4f2d9; }
+.cl__title { grid-column: 1; justify-self: center; max-width: 16ch; }
+.cl__act { grid-column: 1; justify-self: center; justify-items: center; max-width: 28rem; padding-bottom: 0; }
+@media (max-width: 1099px) { .cl__photo { aspect-ratio: auto; } .cl__head { min-height: min(80svh, 720px); } }
+@media (max-width: 699px) {
+  .cl__photo { aspect-ratio: auto; }
+  .cl__head { min-height: 78svh; }
+  .cl__act { justify-self: stretch; max-width: none; }
+}
+
+/* Podnožje: bez gornje linije, manji razmak gore. */
+.ft { padding-top: calc(var(--s-section) / 2); }
+.ft__top { border-top: 0; padding-top: 0; }
+
+/* Izdvojeni radovi: dugme i link na Instagram gore, ispod teksta pored naslova. */
+.works .head .h2 { grid-row: 1 / span 2; align-self: end; }
+.works .head .head__text { grid-row: 1; align-self: end; padding-bottom: 0; }
+.head .works__foot { grid-column: 9 / -1; grid-row: 2; justify-self: end; width: min(100%, 24rem); margin-top: 0; gap: var(--sp-5); }
+@media (max-width: 899px) {
+  .works .head .h2, .works .head .head__text, .head .works__foot { grid-row: auto; grid-column: 1; }
+  .head .works__foot { justify-self: start; width: auto; }
+}
+@media (max-width: 699px) { .head .works__foot .btn { width: 100%; } }

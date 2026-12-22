@@ -123,6 +123,7 @@ export const workflow = {
 
 // O meni. Sve je PLACEHOLDER: zamijeniti pravim tekstom, činjenicama i fotografijama.
 export const about = {
+  name: 'Aleksandar Radak', // veliko ime ispod portreta u sekciji O meni
   short: 'Proslave snimam od 2016. Godišnje snimim oko četrdeset. Na snimanju sam tih i blizu i čekam trenutak kad zaboravite na kameru. Svaku fotografiju obrađujem sam, da cijela priča ima isti ton.', // PLACEHOLDER: godina i broj proslava
   lead: 'Zovem se Ime Prezime. Snimam ljude u danima koje će pamtiti cijeli život.',
   body: [

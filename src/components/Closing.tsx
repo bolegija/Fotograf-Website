@@ -10,7 +10,7 @@ export function Closing() {
         <h2 id="cl-title" className="h2 cl__title">{closing.title}</h2>
         <div className="cl__act">
           <p className="cl__text">{closing.text}</p>
-          <a className="btn btn--solid" href={CONTACT}><span>{cta}</span></a>
+          <a className="btn btn--invert" href={CONTACT}><span>{cta}</span></a>
         </div>
       </div>
       <span className="cl__photo"><Photo src={closing.photo.src} alt={closing.photo.alt} /></span>
