@@ -31,7 +31,10 @@
   --t-micro: 0.6875rem;
 
   /* Razmaci */
-  --margin: 20px;
+  /* Kontejner: sadržaj je najviše 1344px širok (1440 − 2 × 48) i centriran; ispod toga ga drže bočne margine. */
+  --container: 1344px;
+  --margin-base: 20px;
+  --margin: max(var(--margin-base), calc((100vw - var(--container)) / 2));
   --gutter: 16px;
   /* Skala razmaka: svaki razmak na stranici je jedan od ovih. */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
@@ -44,11 +47,11 @@
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-@media (min-width: 700px) { :root { --margin: 36px; --gutter: 24px; } }
+@media (min-width: 700px) { :root { --margin-base: 36px; --gutter: 24px; } }
 /* Manji ekrani, manji razmaci: sekcije i zaglavlja sekcija se skupljaju na tabletu i telefonu. */
 @media (max-width: 1099px) { :root { --s-section: 60px; --s-head: 44px; --s-intro: 16px; } }
 @media (max-width: 699px) { :root { --s-section: 48px; --s-head: 36px; } }
-@media (min-width: 1280px) { :root { --margin: 48px; } }
+@media (min-width: 1280px) { :root { --margin-base: 48px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
@@ -263,7 +266,7 @@ p { text-wrap: pretty; }
 
 /* ---------- Hero ---------- */
 .hero {
-  --ph: clamp(240px, calc(100svh - 480px), 540px); /* visina glavne fotografije: hero je sada fotografija, bez velikog imena */
+  --ph: clamp(240px, calc(100svh - 480px), 640px); /* visina glavne fotografije: hero je sada fotografija, bez velikog imena */
   position: relative; min-height: 100svh;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
   grid-template-rows: auto minmax(24px, 1fr) auto auto auto;
@@ -312,7 +315,7 @@ p { text-wrap: pretty; }
 .hero__title {
   grid-column: 1 / span 8; grid-row: 4; align-self: end; margin-top: var(--sp-6);
   font-family: var(--f-display); font-weight: 300; color: var(--c-ink);
-  font-size: min(6.25vw, 10svh); /* oko 90 px na 1440 */ line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; max-width: 8.5em; /* uvijek dva reda */
+  font-size: min(6.25vw, 10svh, 96px); /* oko 90 px na 1440, najviše 96 px */ line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; max-width: 8.5em; /* uvijek dva reda */
 }
 .welcome {
   grid-column: 9 / -1; grid-row: 4; align-self: end; justify-self: end; max-width: 23rem; margin-top: var(--sp-6);
