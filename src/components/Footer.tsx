@@ -1,6 +1,7 @@
 import { Year } from './Year';
 import type { ReactNode } from 'react';
 import { footer, nav, site } from '@/data/site';
+import { Photo } from './Photo';
 
 
 function Item({ href, children, ext }: { href: string; children: ReactNode; ext?: boolean }) {
@@ -17,7 +18,14 @@ function Item({ href, children, ext }: { href: string; children: ReactNode; ext?
 export function Footer() {
   return (
     <footer className="ft">
+      {/* Traka fotografija, blago nakrivljenih, kao otisci položeni na sto. */}
+      <ul className="ft__photos" aria-label="Fotografije s proslava">
+        {footer.photos.map((p) => (
+          <li key={p.alt} className="ft__photo"><Photo src={p.src} alt={p.alt} /></li>
+        ))}
+      </ul>
       <div className="ft__top">
+        <a className="ft__brand" href="/">{site.name}</a>
         <nav className="ft__col ft__col--nav" aria-label="Navigacija u podnožju">
           <ul>{nav.map((n) => <Item key={n.href} href={n.href}>{n.label}</Item>)}</ul>
         </nav>
@@ -34,7 +42,6 @@ export function Footer() {
       </div>
 
       <div className="ft__bottom">
-        <p className="ft__name" aria-hidden="true">{site.name}</p>
         <ul className="ft__legal">
           <li>© {site.name}, <Year /></li>
           <li>{site.role}</li>

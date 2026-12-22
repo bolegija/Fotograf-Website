@@ -1,19 +1,11 @@
 import type { CSSProperties } from 'react';
 import { cta, hero, site } from '@/data/site';
 import { Photo } from './Photo';
-import { CONTACT, TYPE, workId } from '@/lib/prefill';
+import { CONTACT } from '@/lib/prefill';
 
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-
-      <ul className="cats" aria-label="Šta snimam: radovi po vrsti proslave">
-        {hero.categories.map((c, i) => (
-          <li key={c} style={{ '--i': i } as CSSProperties}>
-            <a href={`#${workId(TYPE[c] ?? c)}`}><span>{c}</span></a>
-          </li>
-        ))}
-      </ul>
 
       <ul className="strip" aria-label="Izdvojene fotografije">
         {hero.photos.map((p, i) => (

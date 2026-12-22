@@ -5,6 +5,7 @@ import { Services } from '@/components/Services';
 import { Packages } from '@/components/Packages';
 import { Process } from '@/components/Process';
 import { Band } from '@/components/Band';
+import { Closing } from '@/components/Closing';
 import { About } from '@/components/About';
 import { Testimonials } from '@/components/Testimonials';
 import { Faq } from '@/components/Faq';
@@ -25,6 +26,7 @@ export default function Home() {
         <Process />
         <About />
         <Faq />
+        <Closing />
       </main>
       <Footer />
     </>
