@@ -8,7 +8,7 @@ import './globals.css';
 import { site } from '@/data/site';
 
 const title = `${site.name} | Fotograf vjenčanja i proslava, ${site.city}`;
-const description = 'Fotograf vjenčanja, rođendana, krštenja i porodičnih slavlja iz Sarajeva. Snimam i van grada. Slobodni termini za 2027.';
+const description = 'Fotograf vjenčanja, rođendana, krštenja i porodičnih slavlja iz Sarajeva. Snimam i van grada.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
