@@ -281,32 +281,15 @@ p { text-wrap: pretty; }
 .hero__btn { margin-top: var(--sp-6); }
 .hero__reply { margin-top: var(--sp-3); font-size: var(--t-small); color: var(--c-muted); }
 
-/* Traka fotografija: ide od ivice do ivice ekrana i polako putuje ulijevo bez kraja.
-   Red je u traci dva puta; kad prvi izađe, drugi je tačno na njegovom mjestu, pa se skok ne vidi. */
+/* Red fotografija: četiri iste veličine, popunjavaju ostatak prvog ekrana. */
 .strip {
-  position: relative; flex: 1; align-self: stretch; margin-top: var(--sp-7);
-  margin-inline: calc(-1 * var(--margin)); min-height: 280px; overflow: hidden;
-  display: flex;
+  flex: 1; align-self: stretch; margin-top: var(--sp-7);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2);
+  min-height: 280px;
 }
-.strip__track { display: flex; flex: none; width: max-content; }
-.strip__row { display: flex; }
-.strip__row li { display: flex; padding-right: var(--sp-2); }
-.frame { display: block; height: auto; align-self: stretch; aspect-ratio: 4 / 5; overflow: hidden; background: var(--c-frame); }
+.strip li { display: flex; }
+.frame { display: block; width: 100%; height: 100%; min-height: 280px; overflow: hidden; background: var(--c-frame); }
 .frame .photo { width: 100%; height: 100%; object-fit: cover; }
-@keyframes loop { to { translate: -50% 0; } }
-html.motion .strip__track { animation: loop 48s linear infinite; }
-.strip.is-paused .strip__track { animation-play-state: paused; }
-@media (hover: hover) and (min-width: 1100px) {
-  .strip:hover .strip__track { animation-play-state: paused; }
-}
-.strip__pause {
-  position: absolute; right: var(--margin); bottom: var(--sp-3);
-  min-height: 44px; padding: 0 var(--sp-4); border-radius: 999px;
-  background: rgb(244 244 242 / 0.88); color: var(--c-ink);
-  font-size: var(--t-micro); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
-}
-html:not(.motion) .strip__pause { display: none; }
-@media (prefers-reduced-motion: reduce) { .strip__pause { display: none; } }
 
 .photo--empty { display: grid; place-items: center; background: linear-gradient(160deg, var(--c-frame), var(--c-frame-2)); }
 .photo__label { font-size: var(--t-micro); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted-frame); }
@@ -317,7 +300,7 @@ html:not(.motion) .strip__pause { display: none; }
 @keyframes develop { from { clip-path: inset(100% 0 0 0); } }
 @keyframes up { from { translate: 0 105%; } }
 html.motion .hdr { animation: fade 1s var(--ease) 0.1s backwards; }
-html.motion .strip__row:first-child .frame { animation: develop 1.3s var(--ease) calc(0.45s + var(--i) * 0.09s) backwards; }
+html.motion .strip .frame { animation: develop 1.3s var(--ease) calc(0.45s + var(--i) * 0.09s) backwards; }
 /* Tekst je vidljiv od prvog kadra (samo se pomakne), da se stranica ne čini sporom. */
 @keyframes nudge { from { translate: 0 0.6em; } }
 html.motion .hero__title, html.motion .hero__text, html.motion .hero__btn, html.motion .hero__reply { animation: nudge 0.9s var(--ease) 0.15s backwards; }
@@ -326,7 +309,8 @@ html.motion .hero__title, html.motion .hero__text, html.motion .hero__btn, html.
 @media (max-width: 1099px) and (min-width: 700px) {
   .hero { min-height: 0; padding-top: 128px; }
   .hero__title { font-size: clamp(3.4rem, 8vw, 5.5rem); }
-  .strip { flex: none; height: clamp(280px, 44vw, 420px); min-height: 0; }
+  .strip { flex: none; margin-top: var(--sp-7); min-height: 0; }
+  .frame { min-height: 0; height: auto; aspect-ratio: 3 / 4; }
 }
 
 /* Telefon: dvije fotografije jedna do druge, dugme preko cijele širine. */
@@ -335,8 +319,9 @@ html.motion .hero__title, html.motion .hero__text, html.motion .hero__btn, html.
   .hero__title { font-size: clamp(2.6rem, 11.6vw, 3.5rem); line-height: 1.08; }
   .hero__text { margin-top: var(--sp-4); }
   .hero__btn { align-self: stretch; }
-  .strip { flex: none; margin-top: var(--sp-6); height: clamp(240px, 72vw, 320px); min-height: 0; }
-  html.motion .strip__track { animation-duration: 36s; }
+  .strip { flex: none; margin-top: var(--sp-6); min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip li:nth-child(n + 3) { display: none; }
+  .frame { min-height: 0; height: auto; aspect-ratio: 4 / 5; }
 }
 
 /* ---------- Galerija (Radovi) ---------- */
