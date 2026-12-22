@@ -264,6 +264,11 @@ p { text-wrap: pretty; }
   .hdr.is-open { background: var(--c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; translate: none; }
 }
 
+/* Lenis (meki skrol): dok radi, preglednik ne smije sam animirati skok na sekciju. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
 /* ---------- Hero ---------- */
 /* Naslov, tekst, dugme i rok odgovora u sredini; ispod njih red od četiri fotografije do dna prvog ekrana. */
 .hero {
