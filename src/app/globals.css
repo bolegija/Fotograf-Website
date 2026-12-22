@@ -953,19 +953,7 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
 .cl__btn { margin-top: var(--sp-6); }
 @media (max-width: 699px) { .cl__btn { align-self: stretch; justify-self: stretch; } }
 
-/* ---------- Podnožje: traka fotografija, linija, kolone desno, sitni potpis dolje ---------- */
-/* Traka: pet fotografija, blago nakrivljenih i preklopljenih, stoje na liniji podnožja. */
-.ft__photos { display: flex; justify-content: center; align-items: flex-end; margin-bottom: var(--sp-7); padding-inline: var(--sp-4); }
-.ft__photo { flex: 0 1 16%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--c-frame); margin-inline: -8px; rotate: var(--r, 0deg); }
-.ft__photo:nth-child(1) { --r: -4deg; } .ft__photo:nth-child(2) { --r: 3deg; z-index: 1; }
-.ft__photo:nth-child(3) { --r: -2deg; z-index: 2; } .ft__photo:nth-child(4) { --r: 4deg; z-index: 1; } .ft__photo:nth-child(5) { --r: -3deg; }
-.ft__photo .photo { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 699px) {
-  .ft__photos { padding-inline: 0; }
-  .ft__photo { flex-basis: 24%; margin-inline: -4px; }
-  .ft__photo:nth-child(5) { display: none; } /* na telefonu četiri */
-  .ft__photo .photo__label { display: none; }
-}
+/* ---------- Podnožje: svijetlo, linija gore, kolone desno, veliko ime dolje lijevo ---------- */
 .ft { padding: var(--s-section) var(--margin) var(--sp-5); background: var(--c-bg); color: var(--c-ink); }
 .ft__top {
   display: flex; justify-content: flex-end; gap: clamp(48px, 7vw, 128px);
@@ -973,8 +961,6 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
   font-size: var(--t-label); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.35;
 }
 .ft__col ul { display: grid; gap: var(--sp-3); }
-/* Ime malo, kao potpis lijevo u podnožju; dužina imena ništa ne kvari. */
-.ft__brand { margin-right: auto; font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; line-height: 1; letter-spacing: -0.01em; text-transform: none; color: var(--c-ink); }
 .ft__mail { background: linear-gradient(currentColor 0 0) left 100% / 100% 1px no-repeat; padding-bottom: 4px; transition: background-size 0.4s var(--ease); }
 .ft__mail:focus-visible { background-size: 0 1px; background-position: right 100%; }
 @media (hover: hover) and (min-width: 1100px) {
@@ -991,9 +977,16 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
 @media (hover: hover) and (min-width: 1100px) {
 .ft__item:hover .ft__box i { scale: 1; }
 }
-.ft__bottom { margin-top: clamp(64px, 8vw, 128px); }
+.ft__bottom {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end;
+  margin-top: clamp(96px, 14vw, 220px);
+}
+.ft__name {
+  grid-column: 1 / span 7; font-family: var(--f-display); font-weight: 300; color: var(--c-ink);
+  font-size: clamp(3.5rem, 9.5vw, 10rem); line-height: 0.78; letter-spacing: -0.04em; margin-left: -0.04em; white-space: nowrap;
+}
 .ft__legal {
-  display: flex; gap: clamp(16px, 2.4vw, 40px); flex-wrap: wrap; justify-content: space-between;
+  grid-column: 8 / -1; justify-self: end; display: flex; gap: clamp(16px, 2.4vw, 40px); flex-wrap: wrap; justify-content: flex-end;
   font-size: var(--t-label); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink);
 }
 .ft__up { color: var(--c-ink); display: inline-flex; align-items: center; gap: 4px; }
@@ -1005,14 +998,13 @@ html.motion .ct__picked { animation: rise 0.5s var(--ease); }
   .ft__item, .ft__up { min-height: 44px; }
 }
 @media (max-width: 1099px) {
-  .ft__top { justify-content: flex-start; flex-wrap: wrap; }
-  .ft__brand { flex-basis: 100%; margin-bottom: var(--sp-5); }
-  .ft__bottom { margin-top: 64px; }
-  .ft__legal { justify-content: flex-start; }
+  .ft__top { justify-content: flex-start; }
+  .ft__bottom { grid-template-columns: 1fr; row-gap: var(--sp-6); margin-top: 96px; }
+  .ft__name { grid-column: 1; font-size: calc((100vw - 2 * var(--margin)) * 0.19); order: 2; }
+  .ft__legal { grid-column: 1; justify-self: start; justify-content: flex-start; }
 }
 @media (max-width: 699px) {
   .ft__top { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-4); }
-  .ft__brand { grid-column: 1 / -1; margin-bottom: 0; }
   .ft__col--nav { grid-column: 1; } .ft__col--soc { grid-column: 2; } .ft__col--legal { grid-column: 1 / -1; }
   .ft__legal { flex-direction: column; gap: 0; }
   .ft__legal a, .ft__up { display: inline-flex; align-items: center; min-height: 44px; }

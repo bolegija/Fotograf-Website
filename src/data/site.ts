@@ -195,14 +195,6 @@ export const closing = {
 
 export const footer = {
   top: 'Na vrh',
-  // Traka fotografija iznad podnožja. PLACEHOLDER: pet najdražih kadrova.
-  photos: [
-    { src: '', alt: 'Ruke mladenaca s burmama' },
-    { src: '', alt: 'Mladenka s buketom' },
-    { src: '', alt: 'Mladenci se smiju' },
-    { src: '', alt: 'Prsten na ruci mladenke' },
-    { src: '', alt: 'Mladenci ispred stare kamene kuće' },
-  ],
   // PLACEHOLDER: stranice još ne postoje. Upisati prave adrese (npr. '/privatnost/') kad se naprave.
   legal: [
     { label: 'Politika privatnosti', href: '/' },
