@@ -19,7 +19,7 @@ for (const w of gallery.items) {
 const seen = new Set<string>();
 const anchors = gallery.items.map((w) => (seen.has(w.type) ? undefined : (seen.add(w.type), workId(w.type))));
 
-/** Radovi: mreža fotografija. Klik otvara fotografiju preko cijelog ekrana (strelice, prevlačenje i Esc). */
+/** Radovi: mreža fotografija. Ako je gallery.lightbox uključen, klik otvara fotografiju preko cijelog ekrana (strelice, prevlačenje i Esc). */
 export function Gallery() {
   const dlg = useRef<HTMLDialogElement>(null);
   const [cur, setCur] = useState(0);
@@ -40,22 +40,33 @@ export function Gallery() {
       <ul className="works__grid">
         {gallery.items.map((w, i) => (
           <li key={w.title} id={anchors[i]} className={`work${w.wide ? ' work--wide' : ''}`} style={{ '--col': w.col } as CSSProperties}>
-            <button
-              type="button"
-              className="work__link"
-              onClick={() => open(firstFrame[i])}
-              aria-label={`${w.title}, ${w.type.toLowerCase()}${w.series ? `, ${w.series.length} fotografija` : ''}. Otvori fotografiju.`}
-            >
-              <span className="work__frame">
-                <Photo src={w.src} alt={w.alt} />
-                <span className="work__vf" aria-hidden="true" />
-                {w.series && <span className="work__count" aria-hidden="true">{w.series.length} fotografija</span>}
-              </span>
-              <span className="work__cap" aria-hidden="true">
-                <span className="work__name">{w.title}</span>
-                <span className="work__type">{w.type}</span>
-              </span>
-            </button>
+            {gallery.lightbox ? (
+              <button
+                type="button"
+                className="work__link"
+                onClick={() => open(firstFrame[i])}
+                aria-label={`${w.title}, ${w.type.toLowerCase()}${w.series ? `, ${w.series.length} fotografija` : ''}. Otvori fotografiju.`}
+              >
+                <span className="work__frame">
+                  <Photo src={w.src} alt={w.alt} />
+                  <span className="work__vf" aria-hidden="true" />
+                  {w.series && <span className="work__count" aria-hidden="true">{w.series.length} fotografija</span>}
+                </span>
+                <span className="work__cap" aria-hidden="true">
+                  <span className="work__name">{w.title}</span>
+                  <span className="work__type">{w.type}</span>
+                </span>
+              </button>
+            ) : (
+              /* Bez klika: samo fotografija i potpis. */
+              <figure className="work__item">
+                <span className="work__frame"><Photo src={w.src} alt={w.alt} /></span>
+                <figcaption className="work__cap">
+                  <span className="work__name">{w.title}</span>
+                  <span className="work__type">{w.type}</span>
+                </figcaption>
+              </figure>
+            )}
           </li>
         ))}
       </ul>
@@ -65,7 +76,7 @@ export function Gallery() {
         <a className="link link--line works__more" href={site.instagram} target="_blank" rel="noopener noreferrer">{gallery.more}</a>
       </div>
 
-      <dialog
+      {gallery.lightbox && <dialog
         ref={dlg}
         className="lb"
         aria-label={`${f.title}, ${f.type.toLowerCase()}`}
@@ -97,7 +108,7 @@ export function Gallery() {
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
         </button>
         <button type="button" className="lb__close" onClick={close} autoFocus>Zatvori</button>
-      </dialog>
+      </dialog>}
     </section>
   );
 }

@@ -41,7 +41,9 @@ export const hero = {
 // Raspored ide u redovima: 1 + široka, pa tri, pa tri, pa 1 + široka.
 export const gallery = {
   title: 'Izdvojeni radovi',
-  text: 'Nekoliko dana koje sam snimio, od prvog plesa do svjećica na torti. Otvorite fotografiju da je vidite veću.',
+  text: 'Nekoliko dana koje sam snimio, od prvog plesa do svjećica na torti.',
+  // true: klik na fotografiju je otvara preko cijelog ekrana (sa strelicama i cijelom serijom). Za sada isključeno.
+  lightbox: false,
   more: 'Još radova na Instagramu',
   items: [
     // series: cijeli dan jednog vjenčanja (6–8 kadrova); u prikazu preko cijelog ekrana lista se kao priča.
