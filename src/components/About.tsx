@@ -3,9 +3,31 @@ import { useEffect, useRef } from 'react';
 import { about, site } from '@/data/site';
 import { Photo } from './Photo';
 
-/** O meni: portret u sredini, tekst sa strana, veliko ime ispod. GSAP animacija ide sa skrolom. */
+/** O meni: portret u sredini, tekst sa strana, veliko ime ispod (prilagodi se širini). GSAP animacija ide sa skrolom. */
 export function About() {
   const root = useRef<HTMLElement>(null);
+
+  // Ime se prilagodi širini: kratko ostaje veliko kao u CSS-u, dugo se smanji tačno toliko da stane u jedan red.
+  useEffect(() => {
+    const name = root.current?.querySelector<HTMLElement>('.me__name');
+    if (!name) return;
+    let raf = 0;
+    const fit = () => {
+      name.style.fontSize = '';
+      const room = name.clientWidth;
+      const need = name.scrollWidth;
+      if (need > room) {
+        const size = parseFloat(getComputedStyle(name).fontSize);
+        name.style.fontSize = `${Math.floor(size * (room / need) * 0.98)}px`;
+      }
+    };
+    const onResize = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(onResize);
+    ro.observe(name);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
 
   useEffect(() => {
     let revert = () => {};
