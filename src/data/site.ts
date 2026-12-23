@@ -1,7 +1,7 @@
 // Sadržaj sajta. Mijenjajte samo vrijednosti. PLACEHOLDER = zamijeniti prije objave.
 
 export const site = {
-  name: 'Ime Prezime', // PLACEHOLDER (ime i prezime idu u dva reda)
+  name: 'Aleksandar Radak', // PLACEHOLDER (ime i prezime idu u dva reda)
   role: 'Fotograf vjenčanja i proslava',
   city: 'Sarajevo', // PLACEHOLDER
   url: 'https://imeprezime.ba', // PLACEHOLDER: prava adresa sajta (za Google i dijeljenje linka)
