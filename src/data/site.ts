@@ -30,10 +30,10 @@ export const hero = {
   reply: 'Odgovaram u roku od 24 sata',
   // Red od četiri fotografije ispod dugmeta. Dodajte fajl u /public/photos i upišite putanju u src.
   photos: [
-    { src: '', alt: 'Mladenci u prvom plesu' }, // PLACEHOLDER
-    { src: '', alt: 'Detalj buketa i burmi' }, // PLACEHOLDER
-    { src: '', alt: 'Gosti nazdravljaju na proslavi' }, // PLACEHOLDER
-    { src: '', alt: 'Dijete puše svjećice na torti' }, // PLACEHOLDER
+    { src: 'https://images.unsplash.com/photo-1481653125770-b78c206c59d4?auto=format&fit=crop&w=1000&q=80', alt: 'Mladenci u prvom plesu' }, // PLACEHOLDER
+    { src: 'https://images.unsplash.com/photo-1562249004-1f7289c19c49?auto=format&fit=crop&w=1000&q=80', alt: 'Detalj buketa i burmi' }, // PLACEHOLDER
+    { src: 'https://images.unsplash.com/photo-1770135005669-0094609c733e?auto=format&fit=crop&w=1000&q=80', alt: 'Gosti nazdravljaju na proslavi' }, // PLACEHOLDER
+    { src: 'https://images.unsplash.com/photo-1608790672275-309c02d888ff?auto=format&fit=crop&w=1000&q=80', alt: 'Dijete puše svjećice na torti' }, // PLACEHOLDER
   ],
 };
 
@@ -47,7 +47,7 @@ export const gallery = {
   more: 'Još radova na Instagramu',
   items: [
     // series: cijeli dan jednog vjenčanja (6–8 kadrova); u prikazu preko cijelog ekrana lista se kao priča.
-    { title: 'Amra i Haris', type: 'Vjenčanje', col: 1, src: '', alt: 'Mladenci ispred crkve', series: [ // PLACEHOLDER
+    { title: 'Amra i Haris', type: 'Vjenčanje', col: 1, src: 'https://images.unsplash.com/photo-1631225893179-4d6e349189c2?auto=format&fit=crop&w=1200&q=80', alt: 'Mladenci ispred crkve', series: [ // PLACEHOLDER
       { src: '', alt: 'Mladenka se sprema kraj prozora' },
       { src: '', alt: 'Ispraćaj iz kuće uz harmoniku' },
       { src: '', alt: 'Mladenci ispred crkve' },
@@ -57,15 +57,15 @@ export const gallery = {
       { src: '', alt: 'Prvi ples pod svjetlima' },
       { src: '', alt: 'Posljednja pjesma, gosti u krugu' },
     ] },
-    { title: 'Prvi ples', type: 'Vjenčanje', col: 3, wide: true, src: '', alt: 'Mladenci plešu pod svjetlima' }, // PLACEHOLDER
-    { title: 'Lejlin trideseti', type: 'Rođendan', col: 1, src: '', alt: 'Slavljenica puše svjećice' }, // PLACEHOLDER
-    { title: 'Krštenje malog Davida', type: 'Krštenje', col: 2, src: '', alt: 'Beba u naručju kume' }, // PLACEHOLDER
-    { title: 'Porodica na okupu', type: 'Porodično slavlje', col: 4, src: '', alt: 'Tri generacije za stolom' }, // PLACEHOLDER
-    { title: 'Sarino punoljetstvo', type: 'Punoljetstvo', col: 2, src: '', alt: 'Djevojka u haljini sa prijateljicama' }, // PLACEHOLDER
-    { title: 'Zdravica pod lampionima', type: 'Vjenčanje', col: 3, src: '', alt: 'Gosti podižu čaše' }, // PLACEHOLDER
-    { title: 'Prvi rođendan', type: 'Rođendan', col: 4, src: '', alt: 'Dijete i torta' }, // PLACEHOLDER
-    { title: 'Portret mladenke', type: 'Portret', col: 1, src: '', alt: 'Mladenka kraj prozora' }, // PLACEHOLDER
-    { title: 'Ljeto u vinogradu', type: 'Vjenčanje', col: 3, wide: true, src: '', alt: 'Svatovi među vinovom lozom' }, // PLACEHOLDER
+    { title: 'Prvi ples', type: 'Vjenčanje', col: 3, wide: true, src: 'https://images.unsplash.com/photo-1722805740128-b01efd09b4b7?auto=format&fit=crop&w=1800&q=80', alt: 'Mladenci plešu pod svjetlima' }, // PLACEHOLDER
+    { title: 'Lejlin trideseti', type: 'Rođendan', col: 1, src: 'https://images.unsplash.com/photo-1482731910308-31e96e5d1d28?auto=format&fit=crop&w=1200&q=80', alt: 'Slavljenica puše svjećice' }, // PLACEHOLDER
+    { title: 'Krštenje malog Davida', type: 'Krštenje', col: 2, src: 'https://images.unsplash.com/photo-1721862398978-4ae2d5b141d4?auto=format&fit=crop&w=1200&q=80', alt: 'Beba u naručju kume' }, // PLACEHOLDER
+    { title: 'Porodica na okupu', type: 'Porodično slavlje', col: 4, src: 'https://images.unsplash.com/photo-1578496780896-7081cc23c111?auto=format&fit=crop&w=1200&q=80', alt: 'Tri generacije za stolom' }, // PLACEHOLDER
+    { title: 'Sarino punoljetstvo', type: 'Punoljetstvo', col: 2, src: 'https://images.unsplash.com/photo-1595877786670-393ef0ac0961?auto=format&fit=crop&w=1200&q=80', alt: 'Djevojka u haljini sa prijateljicama' }, // PLACEHOLDER
+    { title: 'Zdravica pod lampionima', type: 'Vjenčanje', col: 3, src: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80', alt: 'Gosti podižu čaše' }, // PLACEHOLDER
+    { title: 'Prvi rođendan', type: 'Rođendan', col: 4, src: 'https://images.unsplash.com/photo-1508930883516-7f594c5b68b9?auto=format&fit=crop&w=1200&q=80', alt: 'Dijete i torta' }, // PLACEHOLDER
+    { title: 'Portret mladenke', type: 'Portret', col: 1, src: 'https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=1200&q=80', alt: 'Mladenka kraj prozora' }, // PLACEHOLDER
+    { title: 'Ljeto u vinogradu', type: 'Vjenčanje', col: 3, wide: true, src: 'https://images.unsplash.com/photo-1596287452759-7c86e9afc617?auto=format&fit=crop&w=1800&q=80', alt: 'Svatovi među vinovom lozom' }, // PLACEHOLDER
   ],
 };
 
@@ -78,12 +78,12 @@ export const services = {
   text: 'Proslave koje snimam najčešće, s okvirnim trajanjem. Izaberite svoju i forma za upit će je već imati upisanu.',
   outro: 'Vaše proslave nema na listi? Pišite, snimam i ono čega ovdje nema.',
   items: [
-    { name: 'Vjenčanja', text: 'Od pripreme i ispraćaja do prvog plesa i zadnje pjesme.', meta: 'Cijeli dan', photo: { src: '', alt: 'Mladenci u prvom plesu' } },
-    { name: 'Rođendani', text: 'Torta, svjećice i ljudi oko stola. Za male i velike, kod kuće ili u restoranu.', meta: '2–4 sata', photo: { src: '', alt: 'Dijete puše svjećice' } },
-    { name: 'Krštenja', text: 'Tihi trenuci obreda i slavlje poslije, s porodicom na okupu.', meta: 'Obred i slavlje', photo: { src: '', alt: 'Beba u naručju kume' } },
-    { name: 'Porodična slavlja', text: 'Godišnjice, svečani ručkovi i okupljanja. Sve generacije na jednoj fotografiji.', meta: 'Po dogovoru', photo: { src: '', alt: 'Tri generacije za stolom' } },
-    { name: 'Punoljetstva', text: 'Priprema, dolazak, ples i prijatelji do kasno u noć.', meta: 'Večer', photo: { src: '', alt: 'Djevojka s prijateljicama na plesu' } },
-    { name: 'Portreti', text: 'Za parove, porodice i pojedince, u studiju ili napolju, u mirnom tempu.', meta: '1–2 sata', photo: { src: '', alt: 'Portret para u parku' } },
+    { name: 'Vjenčanja', text: 'Od pripreme i ispraćaja do prvog plesa i zadnje pjesme.', meta: 'Cijeli dan', photo: { src: 'https://images.unsplash.com/photo-1708569176813-746f00614012?auto=format&fit=crop&w=900&q=80', alt: 'Mladenci u prvom plesu' } },
+    { name: 'Rođendani', text: 'Torta, svjećice i ljudi oko stola. Za male i velike, kod kuće ili u restoranu.', meta: '2–4 sata', photo: { src: 'https://images.unsplash.com/photo-1516668557604-c8e814fdb184?auto=format&fit=crop&w=900&q=80', alt: 'Dijete puše svjećice' } },
+    { name: 'Krštenja', text: 'Tihi trenuci obreda i slavlje poslije, s porodicom na okupu.', meta: 'Obred i slavlje', photo: { src: 'https://images.unsplash.com/photo-1566516171511-1c411a59c8ba?auto=format&fit=crop&w=900&q=80', alt: 'Beba u naručju kume' } },
+    { name: 'Porodična slavlja', text: 'Godišnjice, svečani ručkovi i okupljanja. Sve generacije na jednoj fotografiji.', meta: 'Po dogovoru', photo: { src: 'https://images.unsplash.com/photo-1627662166825-a860471632e4?auto=format&fit=crop&w=900&q=80', alt: 'Tri generacije za stolom' } },
+    { name: 'Punoljetstva', text: 'Priprema, dolazak, ples i prijatelji do kasno u noć.', meta: 'Večer', photo: { src: 'https://images.unsplash.com/photo-1782060579914-8d5a6894f52a?auto=format&fit=crop&w=900&q=80', alt: 'Djevojka s prijateljicama na plesu' } },
+    { name: 'Portreti', text: 'Za parove, porodice i pojedince, u studiju ili napolju, u mirnom tempu.', meta: '1–2 sata', photo: { src: 'https://images.unsplash.com/photo-1735571548003-4f84697e7b61?auto=format&fit=crop&w=900&q=80', alt: 'Portret para u parku' } },
   ],
 };
 
@@ -113,11 +113,11 @@ export const workflow = {
   title: 'Kako radim',
   text: 'Pet koraka od prve poruke do gotovih fotografija. Uvijek znate šta slijedi.',
   steps: [
-    { title: 'Upit', when: 'Odgovor za 24 sata', photo: { src: '', alt: 'Poruka s datumom vjenčanja na telefonu' }, text: 'Pošaljete datum, mjesto i vrstu proslave. Javljam da li sam slobodan i šaljem ponudu.' },
-    { title: 'Upoznavanje', when: 'Kafa ili video poziv', photo: { src: '', alt: 'Dvije šoljice kafe i bilježnica na stolu' }, text: 'Dogovaramo plan dana, ljude i mjesta koja su vam važna, i šta ne želite na fotografijama.' },
-    { title: 'Rezervacija', when: 'Ugovor i kapara', photo: { src: '', alt: 'Potpisivanje ugovora nalivperom' }, text: 'Potpisujemo kratak ugovor; uplatom kapare datum je samo vaš.' },
-    { title: 'Dan proslave', when: 'Dolazim ranije', photo: { src: '', alt: 'Fotograf među gostima na proslavi' }, text: 'Dolazim prije gostiju da uhvatim pripreme, a poslije se tiho krećem između\u00a0stolova.' },
-    { title: 'Isporuka', when: '2–4 sedmice poslije', photo: { src: '', alt: 'Otvoren album s fotografijama na stolu' }, text: 'Obrađene fotografije stižu u online galeriji, spremne za dijeljenje i štampu.' },
+    { title: 'Upit', when: 'Odgovor za 24 sata', photo: { src: 'https://images.unsplash.com/photo-1593733925160-6f78dc0be8b6?auto=format&fit=crop&w=800&q=80', alt: 'Poruka s datumom vjenčanja na telefonu' }, text: 'Pošaljete datum, mjesto i vrstu proslave. Javljam da li sam slobodan i šaljem ponudu.' },
+    { title: 'Upoznavanje', when: 'Kafa ili video poziv', photo: { src: 'https://images.unsplash.com/photo-1558603669-d07e104e3e00?auto=format&fit=crop&w=800&q=80', alt: 'Dvije šoljice kafe i bilježnica na stolu' }, text: 'Dogovaramo plan dana, ljude i mjesta koja su vam važna, i šta ne želite na fotografijama.' },
+    { title: 'Rezervacija', when: 'Ugovor i kapara', photo: { src: 'https://images.unsplash.com/photo-1627518788331-b3b7fdaa382f?auto=format&fit=crop&w=800&q=80', alt: 'Potpisivanje ugovora nalivperom' }, text: 'Potpisujemo kratak ugovor; uplatom kapare datum je samo vaš.' },
+    { title: 'Dan proslave', when: 'Dolazim ranije', photo: { src: 'https://images.unsplash.com/photo-1769635177236-116c95222fab?auto=format&fit=crop&w=800&q=80', alt: 'Fotograf među gostima na proslavi' }, text: 'Dolazim prije gostiju da uhvatim pripreme, a poslije se tiho krećem između\u00a0stolova.' },
+    { title: 'Isporuka', when: '2–4 sedmice poslije', photo: { src: 'https://images.unsplash.com/photo-1769021488255-c58d0b4748f0?auto=format&fit=crop&w=800&q=80', alt: 'Otvoren album s fotografijama na stolu' }, text: 'Obrađene fotografije stižu u online galeriji, spremne za dijeljenje i štampu.' },
   ],
 };
 
@@ -136,8 +136,8 @@ export const about = {
     { k: 'Jezici', v: 'BHS, engleski' },
   ],
   signature: 'Ime Prezime',
-  portrait: { src: '', alt: 'Portret fotografa s fotoaparatom' },
-  detail: { src: '', alt: 'Fotoaparat i objektivi na stolu' },
+  portrait: { src: 'https://images.unsplash.com/photo-1603574670812-d24560880210?auto=format&fit=crop&w=1200&q=80', alt: 'Portret fotografa s fotoaparatom' },
+  detail: { src: 'https://images.unsplash.com/photo-1602903835460-0de5c9fab926?auto=format&fit=crop&w=1200&q=80', alt: 'Fotoaparat i objektivi na stolu' },
 };
 
 // Utisci. PLACEHOLDER: izmišljeni primjeri (sajt je vježba). Za pravi sajt upisati samo stvarne utiske klijenata.
@@ -187,16 +187,16 @@ export const closing = {
   // Završni poziv (close-photo): naslov, jedna rečenica i glavno dugme u redu, ispod široka fotografija bez teksta.
   title: 'Provjerimo da li je vaš datum slobodan',
   text: 'Odgovaram u roku od 24 sata. Upit vas ni na šta ne obavezuje.',
-  photo: { src: '', alt: 'Mladenci i gosti na plesnom podiju pred kraj večeri' }, // PLACEHOLDER: ne ista kao u heroju
+  photo: { src: 'https://images.unsplash.com/photo-1769374075776-2a44ee11e086?auto=format&fit=crop&w=2400&q=80', alt: 'Mladenci i gosti na plesnom podiju pred kraj večeri' }, // PLACEHOLDER: ne ista kao u heroju
 };
 
 export const footer = {
   top: 'Na vrh',
   // Tri fotografije lijevo u podnožju; rašire se u lepezu kad podnožje uđe u ekran.
   photos: [
-    { src: '', alt: 'Mladenka s buketom' }, // PLACEHOLDER
-    { src: '', alt: 'Torta sa svjećicama' }, // PLACEHOLDER
-    { src: '', alt: 'Ples na proslavi' }, // PLACEHOLDER
+    { src: 'https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=700&q=80', alt: 'Mladenka s buketom' }, // PLACEHOLDER
+    { src: 'https://images.unsplash.com/photo-1779103281115-517d7e572855?auto=format&fit=crop&w=700&q=80', alt: 'Torta sa svjećicama' }, // PLACEHOLDER
+    { src: 'https://images.unsplash.com/photo-1648154164366-d067faecdc51?auto=format&fit=crop&w=700&q=80', alt: 'Ples na proslavi' }, // PLACEHOLDER
   ],
   // PLACEHOLDER: stranice još ne postoje. Upisati prave adrese (npr. '/privatnost/') kad se naprave.
   legal: [
