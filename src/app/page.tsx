@@ -5,6 +5,7 @@ import { Services } from '@/components/Services';
 import { Packages } from '@/components/Packages';
 import { Process } from '@/components/Process';
 import { Closing } from '@/components/Closing';
+import { ScrollParallax } from '@/components/ScrollParallax';
 import { About } from '@/components/About';
 import { Testimonials } from '@/components/Testimonials';
 import { Faq } from '@/components/Faq';
@@ -25,6 +26,7 @@ export default function Home() {
         <About />
         <Faq />
         <Closing />
+        <ScrollParallax />
       </main>
       <Footer />
     </>

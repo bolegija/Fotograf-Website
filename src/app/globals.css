@@ -1044,3 +1044,7 @@ html.motion .ft__stack:not(.is-in) li { translate: 0 16px; rotate: 0deg; transit
   .head .works__foot { justify-self: start; width: auto; }
 }
 @media (max-width: 699px) { .head .works__foot .btn { width: 100%; } }
+
+/* Paralaksa (ScrollParallax.tsx): fotografija je malo veća od okvira, da ima prostora da klizi. */
+html.motion .cl__photo { inset: -12% 0; will-change: transform; }
+html.motion .work__frame .photo { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); will-change: transform; }
