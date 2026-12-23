@@ -246,16 +246,16 @@ p { text-wrap: pretty; }
   }
   /* Meni se spušta ispod trake (ne preko cijelog ekrana); ispod njega je zatamnjena stranica. */
   .menu {
-    position: absolute; top: 100%; left: 0; right: 0; z-index: 1; display: grid; gap: var(--sp-5);
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 1; display: grid; gap: var(--sp-6);
     padding: var(--sp-3) var(--margin) var(--sp-6); background: var(--c-bg); border-bottom: 1px solid var(--c-line);
     text-transform: none; letter-spacing: 0; max-height: calc(100svh - 72px); overflow-y: auto;
   }
   .menu__scrim { display: block; position: fixed; inset: 0; z-index: 19; border: 0; padding: 0; background: rgb(14 14 14 / 0.35); }
   html.motion .menu__scrim { animation: fade 0.35s var(--ease); }
   .menu ul { display: grid; }
-  .menu ul a { display: block; padding: 8px 0; font-family: var(--f-display); font-weight: 300; font-size: 2rem; line-height: 1.15; color: var(--c-ink); }
+  .menu ul a { display: block; padding: 8px 0; font-family: var(--f-display); font-weight: 300; font-size: 2rem; line-height: 40px; color: var(--c-ink); }
   html.motion .menu:not([hidden]) { animation: rise 0.35s var(--ease); }
-  .menu__foot { display: grid; gap: var(--sp-3); }
+  .menu__foot { display: grid; gap: var(--sp-4); }
   .menu__foot .btn { width: 100%; }
   .menu__foot p { display: flex; gap: 20px; font-size: var(--t-small); font-weight: 400; color: var(--c-ink); }
   .menu__foot p a { display: inline-flex; align-items: center; min-height: 44px; }
